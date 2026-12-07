@@ -1,7 +1,48 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research — Jackson's Portfolio</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon-eureka-v7.png?v=7" />
-  <link rel="shortcut icon" type="image/png" href="assets/favicon-eureka-v7.png?v=7" />
-  <link rel="apple-touch-icon" href="assets/favicon-eureka-v7.png?v=7" />
-<link rel="stylesheet" href="styles.css"></head>
-<body class="content-page"><header class="topbar"><a class="identity" href="index.html" style="text-decoration:none"><span class="identity__portrait"><img src="assets/logo.png" alt=""></span><span class="identity__copy"><strong>JACKSON MURRAY</strong><small>HUMAN-CENTERED DESIGN STRATEGIST</small></span></a><nav class="primary-nav"><a href="index.html">PORTFOLIO</a><a class="active" href="research.html">RESEARCH</a><a href="about.html">ABOUT ME</a><a href="resume.html">RESUME</a></nav></header>
-<main class="page-shell"><div class="page-kicker">RESEARCH + MENTORSHIP</div><h1 class="page-title">Questions worth staying with.</h1><p class="page-lead">Placeholder architecture for publications, research threads, and sponsored student work. The goal is to make research feel connected to the lab practice rather than becoming a separate bibliography.</p><div class="placeholder-grid"><article class="placeholder-card"><small>THREAD 01</small><h2>Human + AI Systems</h2><p>Research questions, publications, and experiments around how people understand, trust, and work alongside AI.</p></article><article class="placeholder-card"><small>THREAD 02</small><h2>Sustainable Computing</h2><p>Work focused on making the environmental consequences of digital systems visible, legible, and actionable.</p></article><article class="placeholder-card"><small>THREAD 03</small><h2>Future Operations</h2><p>Research and sponsored projects exploring long-horizon missions, complex operations, and human-centered futures.</p></article></div></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Papers, posters, and presentations by Jackson Murray, spanning human-centered systems, space operations, social psychology, and sustainable AI.">
+  <title>Research — Jackson Murray</title>
+  <link rel="icon" type="image/png" href="assets/favicon-eureka-v7.png?v=7">
+  <link rel="apple-touch-icon" href="assets/favicon-eureka-v7.png?v=7">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body class="content-page editorial-page research-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="identity" href="index.html"><span class="identity__portrait"><img src="assets/logo.png" alt=""></span><span class="identity__copy"><strong>JACKSON MURRAY</strong><small>HUMAN-CENTERED DESIGN STRATEGIST</small></span></a>
+    <nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">PORTFOLIO</a><a href="research.html" class="active" aria-current="page">RESEARCH</a><a href="about.html">ABOUT ME</a><a href="resume.html">RESUME</a></nav>
+    <a class="topbar-contact" href="mailto:jackson.murray@jhuapl.edu">LET’S TALK <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main">
+    <section class="research-feature" aria-labelledby="researchTitle">
+      <div class="feature-copy">
+        <h1 id="researchTitle" class="visually-hidden">Research</h1>
+        <figure class="research-quote">
+          <blockquote>“If we knew what it was we were doing, it would not be called research, would it?”</blockquote>
+          <figcaption>Attributed to Albert Einstein</figcaption>
+        </figure>
+        <figure class="award-figure">
+          <div class="reference-crop reference-crop--award"><img src="assets/research-reference.png" alt="Certificate recognizing Jackson Murray’s first-place poster at the 2023 Purdue Spring Undergraduate Research Conference." width="2048" height="1094"></div>
+          <figcaption><span class="award-dot" aria-hidden="true"></span> 1ST PLACE POSTER / PURDUE, 2023</figcaption>
+        </figure>
+      </div>
+      <figure class="research-photo">
+        <div class="reference-crop reference-crop--photo"><img src="assets/research-reference.png" alt="Jackson presenting research on NASA flight controller resilience at Purdue’s undergraduate research conference." width="2048" height="1094"></div>
+      </figure>
+    </section>
+    <section class="editorial-shell research-collection" aria-labelledby="collectionTitle">
+      <div class="collection-heading"><h2 id="collectionTitle">Papers, posters &amp; presentations</h2></div>
+      <div class="research-toolbar"><div class="filter-group" role="group" aria-label="Filter research entries"><button type="button" data-research-filter="all" aria-pressed="true">All <span>08</span></button><button type="button" data-research-filter="papers" aria-pressed="false">Papers <span>05</span></button><button type="button" data-research-filter="posters" aria-pressed="false">Posters &amp; talks <span>03</span></button></div><span id="researchCount" class="visually-hidden" role="status">8 entries</span></div>
+      <div id="researchShelf" class="research-shelf"></div>
+      <noscript><p>The research shelf needs JavaScript to display. <a href="mailto:jackson.murray@jhuapl.edu">Contact Jackson for papers and posters.</a></p></noscript>
+    </section>
+  </main>
+  <script src="portfolio-data.js"></script>
+  <script src="content.js"></script>
+</body>
+</html>

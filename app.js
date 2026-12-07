@@ -9,7 +9,7 @@ const tourSteps = [
   },
   {
     target: ".experience-rail",
-    html: "Use <strong>My Experiences</strong> to open a project overview. Navy projects involving controlled information are available to discuss in a virtual or in-person conversation."
+    html: "Use <strong>My Experiences</strong> to open a project overview. The Navy projects are available to discuss in over conversation."
   },
   {
     targets: ".hotspot",

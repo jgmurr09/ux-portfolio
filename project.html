@@ -1,59 +1,79 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Field Notes — Jackson's Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon-eureka-v7.png?v=7" />
-  <link rel="shortcut icon" type="image/png" href="assets/favicon-eureka-v7.png?v=7" />
-  <link rel="apple-touch-icon" href="assets/favicon-eureka-v7.png?v=7" />
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body class="content-page">
-  <header class="topbar">
-    <a class="identity" href="index.html" style="text-decoration:none">
-      <span class="identity__portrait"><img src="assets/logo.png" alt="" /></span>
-      <span class="identity__copy"><strong>JACKSON MURRAY</strong><small>FIELD MANUAL</small></span>
-    </a>
-    <nav class="primary-nav" aria-label="Primary navigation">
-      <a href="index.html">PORTFOLIO</a><a href="research.html">RESEARCH</a><a href="about.html">ABOUT ME</a><a href="resume.html">RESUME</a>
-    </nav>
-  </header>
-
-  <main class="project-shell">
-    <nav class="project-nav" aria-label="Project sections">
-      <a href="#situation">00 / SITUATION</a>
-      <a href="#signals">01 / SIGNALS</a>
-      <a href="#evidence">02 / EVIDENCE</a>
-      <a href="#synthesis">03 / SYNTHESIS</a>
-      <a href="#experiments">04 / EXPERIMENTS</a>
-      <a href="#intervention">05 / INTERVENTION</a>
-      <a href="#impact">06 / IMPACT</a>
-      <a href="#reflection">07 / REFLECTION</a>
-    </nav>
-
-    <article>
-      <header class="project-hero">
-        <div class="project-id" id="projectId">FIELD NOTES / PLACEHOLDER</div>
-        <h1 id="projectTitle">Project title</h1>
-        <p id="projectChallenge">Project challenge placeholder.</p>
-        <div class="project-facts" id="projectFacts"></div>
-      </header>
-
-      <section class="field-section" id="situation"><span class="field-section__number">00</span><h2>Situation</h2><p>What system are we entering, who is inside it, and why is the problem difficult? Replace this placeholder with a concise project framing.</p><div class="field-placeholder">PROJECT-SPECIFIC CONTEXT + DISCLOSURE NOTE<br>PLACEHOLDER</div></section>
-      <section class="field-section" id="signals"><span class="field-section__number">01</span><h2>Signals</h2><p>Show the first friction, contradictions, edge cases, or breakdowns that indicated something meaningful was happening.</p><div class="field-placeholder">EARLY SIGNAL / OBSERVATION VISUAL<br>PLACEHOLDER</div></section>
-      <section class="field-section" id="evidence"><span class="field-section__number">02</span><h2>Evidence</h2><p>Interviews, observation, artifacts, data, process maps, constraints, and the evidence that made the problem real.</p><div class="field-placeholder">EVIDENCE VISUAL<br>PLACEHOLDER</div></section>
-      <section class="field-section" id="synthesis"><span class="field-section__number">03</span><h2>Synthesis</h2><p>Show the model or reframing that changed the team’s understanding. This should be the clearest “what we learned” moment.</p><div class="field-placeholder">SYSTEMS MODEL / SYNTHESIS DIAGRAM<br>PLACEHOLDER</div></section>
-      <section class="field-section" id="experiments"><span class="field-section__number">04</span><h2>Experiments</h2><p>Rough concepts, prototypes, rejected directions, technical questions, and the tradeoffs that shaped the eventual intervention.</p><div class="field-placeholder">EXPERIMENT / PROTOTYPE VISUAL<br>PLACEHOLDER</div></section>
-      <section class="field-section" id="intervention"><span class="field-section__number">05</span><h2>Intervention</h2><p>The solution can be physical, digital, spatial, service, process, organizational, or mixed. Show what changed in the system.</p><div class="field-placeholder">INTERVENTION VISUAL<br>PLACEHOLDER</div></section>
-      <section class="field-section" id="impact"><span class="field-section__number">06</span><h2>Impact</h2><p>Use evidence here, not inflated activity metrics. Add outcomes, decisions influenced, implementation evidence, scale, or other defensible signals.</p><div class="field-placeholder">IMPACT / EVIDENCE SET<br>PLACEHOLDER</div></section>
-      <section class="field-section" id="reflection"><span class="field-section__number">07</span><h2>Reflection</h2><p>What did this project change about how I approach the next system? Keep this short, specific, and useful.</p></section>
-    </article>
-  </main>
-
-  <script src="project.js"></script>
-</body>
-</html>
+/* Public stories and restricted/pending routes share the same disclosure metadata as the lab. */
+(() => {
+  const { experiences, config, studentProjects, nasaResearch } = window.PORTFOLIO;
+  const id = new URLSearchParams(location.search).get("id");
+  const exp = experiences.find(experience => experience.id === id);
+  const root = document.getElementById("projectContent");
+  const escape = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+  if (!exp) {
+    root.innerHTML = '<p class="section-label">PROJECT NOT FOUND</p><h1>Let’s head back to the lab.</h1><p class="muted-copy">This project link does not match an experience in the portfolio. Select a project from the experience index.</p><a class="action-link" href="index.html">VIEW EXPERIENCES →</a>';
+    document.title = "Project not found — Jackson Murray";
+    return;
+  }
+  document.title = `${exp.title} — Jackson Murray`;
+  const contact = `mailto:${config.contactEmail}?subject=${encodeURIComponent(`Portfolio conversation: ${exp.title}`)}`;
+  const notice = exp.access === "controlled"
+    ? `<aside class="controlled-notice" aria-label="Controlled information"><strong>Controlled information</strong><p>This work is best discussed in a virtual or in-person conversation.</p><a class="text-link" href="${escape(contact)}">Request a conversation ↗</a></aside>`
+    : "";
+  root.innerHTML = `
+    <header class="project-hero-card">
+      ${notice}
+      <h1>${escape(exp.title)}</h1>
+      <p class="project-summary">${escape(exp.challenge)}</p>
+      ${exp.id === "E07" ? '<p class="project-context">NASA funded research at Purdue, 2021 to 2024</p>' : ""}
+    </header>`;
+  if (exp.access !== "public") {
+    if (exp.access !== "controlled") root.insertAdjacentHTML("beforeend", `<a class="text-link" href="${escape(contact)}">Ask about this project ↗</a>`);
+    return;
+  }
+  if (exp.id === "E07") {
+    const paper = nasaResearch.publication;
+    root.insertAdjacentHTML("beforeend", `
+      <section class="nasa-research-overview" aria-label="NASA habitat research highlights">
+        <div class="nasa-study-column">
+          <section class="nasa-team-study" aria-labelledby="nasaStudyTitle">
+            <div class="nasa-study-heading"><p class="section-label" id="nasaStudyTitle">${escape(nasaResearch.studyLabel)}</p><img src="assets/orgs/nasa.png" alt="" width="52" height="52"></div>
+            <dl class="nasa-study-metrics">${nasaResearch.metrics.map(metric => `<div><dt>${escape(metric.label)}</dt><dd>${escape(metric.value)}</dd></div>`).join("")}</dl>
+            <p>${escape(nasaResearch.studySummary)}</p>
+          </section>
+          <section class="nasa-contribution" aria-labelledby="nasaContributionTitle"><h2 id="nasaContributionTitle">My contribution</h2><p>${escape(nasaResearch.contribution)}</p><p>${escape(nasaResearch.designExploration)}</p><div class="nasa-themes"><span class="section-label">RESEARCH THEMES</span><ul>${nasaResearch.themes.map(theme => `<li>${escape(theme)}</li>`).join("")}</ul></div></section>
+        </div>
+        <article class="nasa-publication" aria-labelledby="nasaPaperTitle">
+          <a class="nasa-paper-preview" href="${escape(paper.href)}" target="_blank" rel="noopener noreferrer" aria-label="Read the SpaceCHI 2022 paper"><img src="${escape(nasaResearch.paperPreview)}" alt="First page of Adaptive Performance: A Generative Theory for HCI Design in Extraterrestrial Habitats." loading="lazy"></a>
+          <div class="nasa-paper-copy"><p class="section-label">SPACECHI WORKSHOP / CHI 2022</p><h2 id="nasaPaperTitle">Adaptive performance in habitat design</h2><p>Our workshop paper explores how adaptive performance can help generate ideas for tools and displays in future habitats.</p><a class="text-link" href="${escape(paper.href)}" target="_blank" rel="noopener noreferrer">Read the paper ↗</a><details class="nasa-paper-details"><summary>Paper details</summary><p class="nasa-paper-title">${escape(paper.title)}</p><p>${escape(paper.authors)}. ${escape(paper.venue)}.</p></details></div>
+        </article>
+      </section>`);
+    return;
+  }
+  if (exp.id === "E08") {
+    const linksFor = links => links.map(link => `<a class="text-link" href="${escape(link.href)}" target="_blank" rel="noopener noreferrer">${escape(link.label)} ↗</a>`).join("");
+    root.insertAdjacentHTML("beforeend", `
+      <div class="student-project-grid">
+        ${studentProjects.map(project => `
+          <article class="student-project" id="${escape(project.id)}" aria-labelledby="${escape(project.id)}-title">
+            <figure class="student-figure">
+              <a class="student-visual ${escape(project.frameClass)}" href="${escape(project.image)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escape(project.imageAlt)}"><img src="${escape(project.image)}" alt="${escape(project.imageAlt)}" loading="lazy"></a>
+            </figure>
+            <div class="student-project-copy">
+              <p class="section-label">${escape(project.category)} <span> / ${escape(project.year)}</span></p>
+              <h2 id="${escape(project.id)}-title">${escape(project.title)}</h2>
+              <p class="student-problem"><strong>Problem</strong>${escape(project.problem)}</p>
+              <p class="student-deliverables"><strong>Student deliverables</strong>${escape(project.deliverables)}</p>
+              <details class="student-resources"><summary>Artifacts and credits</summary>
+                <div class="student-resource-links">${linksFor(project.links)}</div>
+                ${(project.gallery || []).map(item => `<figure class="student-gallery"><a href="${escape(item.image)}" target="_blank" rel="noopener noreferrer"><img src="${escape(item.image)}" alt="${escape(item.alt)}" loading="lazy"></a><figcaption>${escape(item.caption)}</figcaption></figure>`).join("")}
+                <p class="student-team-credit">${escape(project.credit)}</p>
+              </details>
+            </div>
+          </article>`).join("")}
+      </div>`);
+    const selected = studentProjects.find(project => `#${project.id}` === location.hash);
+    if (selected) requestAnimationFrame(() => document.getElementById(selected.id).scrollIntoView({ block: "start" }));
+    return;
+  }
+  root.insertAdjacentHTML("beforeend", `
+    <section class="sprint-overview" aria-labelledby="sprintTitle">
+      <figure class="sprint-artifact"><img src="assets/artifacts/P07_Welcome_to_2048.png" alt="Illustrated artifact for the Welcome to 2048 futures project"></figure>
+      <div class="sprint-notes"><h2 id="sprintTitle">An interactive world set in 2048</h2><p>I led the futures design track and built an experience with a world map, fictional personas, imagined technologies, and a day planning activity to help participants discuss possible futures.</p><a class="action-link" href="${escape(exp.projectUrl)}" target="_blank" rel="noopener noreferrer">EXPLORE 2048 <span aria-hidden="true">↗</span></a></div>
+    </section>`);
+})();

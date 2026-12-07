@@ -1,111 +1,20 @@
 const BASE_SCENE = { width: 1536, height: 1024 };
 
-const SITE_CONFIG = {
-  photographyUrl: "https://incandescent-valkyrie-5f6126.netlify.app",
-  introStorageKey: "jm-lab-intro-seen-v7",
-  professionalHeadshot: "assets/professional-headshot.jpg",
-  soundEnabledKey: "jm-lab-sound-enabled-v7",
-  musicProgressKey: "jm-lab-home-music-progress",
-  homeMusicFile: "assets/audio/dig-dis.mp3",
-  callSoundFile: "assets/audio/iphone-call.mp3",
-  talkingSoundFile: "assets/audio/jackson-talking.mp3"
-};
-
-const artifacts = [
-  { id: "P01", title: "Future Mars Habitat Research", experience: "E07", x: 95, y: 250, w: 320, h: 225, asset: "P01_ISS_Operations_Research.png" },
-  { id: "P02", title: "XR Mission Control + AI", experience: "E08", x: 200, y: 25, w: 200, h: 215, asset: "P02_Deep_Space_Mission_Design.png" },
-  { id: "P03", title: "Watch Floor Experience", experience: "E06", x: 420, y: 55, w: 535, h: 310, asset: "P03_Watch_Floor_Experience.png" },
-  { id: "P04", title: "Nuclear Reactor Control Room", experience: "E06", x: 1060, y: 655, w: 265, h: 205, asset: "P04_Reactor_Control_Room.png" },
-  { id: "P05", title: "Cockpit Experience", experience: "E05", x: 975, y: 25, w: 295, h: 360, asset: "P05_Cockpit_Experience.png" },
-  { id: "P06", title: "Maintenance Documentation", experience: "E04", x: 65, y: 685, w: 410, h: 280, asset: "P06_Maintenance_Documentation.png" },
-  { id: "P07", title: "Welcome to 2048", experience: "E03", x: 1295, y: 195, w: 180, h: 305, asset: "P07_Welcome_to_2048.png" },
-  { id: "P08", title: "AI Process Optimization", experience: "E02", x: 325, y: 495, w: 125, h: 155, asset: "P08_AI_Process_Optimization.png" },
-  { id: "P09", title: "Sustainable AI", experience: "E08", x: 1355, y: 640, w: 181, h: 260, asset: "P09_Sustainable_AI.png" },
-  { id: "P10", title: "Autonomous Vehicle Trust", experience: "E08", x: 385, y: 375, w: 190, h: 115, asset: "P10_Autonomous_Vehicle_Trust.png" },
-  { id: "P11", title: "Mission Planning", experience: "E01", x: 455, y: 690, w: 555, h: 265, asset: "P11_Mission_Planning.png" },
-  { id: "P12", title: "AI Misinformation", experience: "E08", x: 1395, y: 500, w: 115, h: 125, asset: "P12_AI_Misinformation.png" }
-];
-
-const experiences = [
-  {
-    id: "E01", number: "01", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.png", kicker: "Design Strategist · Current Practice", year: "2026",
-    title: "Supporting Mission Planning",
-    challenge: "Designing decision support around complex planning work where information, timing, and operator judgment have to stay aligned.",
-    role: "Design Strategist", domain: "Mission Systems", collaboration: "Multidisciplinary team", timeframe: "Placeholder",
-    methods: ["Field Research", "Systems Mapping", "Prototyping", "Decision Support"],
-    artifactIds: ["P11"], preview: "P11_Mission_Planning.png"
-  },
-  {
-    id: "E02", number: "02", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.png", kicker: "Design Strategist · Current Practice", year: "2026",
-    title: "AI Process Optimization",
-    challenge: "Finding where software and AI can reduce friction inside a high-consequence organizational process without flattening the human system around it.",
-    role: "Design Strategist", domain: "Process + AI", collaboration: "Cross-functional", timeframe: "Placeholder",
-    methods: ["Workflow Research", "System Modeling", "AI Concepting", "Service Design"],
-    artifactIds: ["P08"], preview: "P08_AI_Process_Optimization.png"
-  },
-  {
-    id: "E03", number: "03", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.png", kicker: "Design Strategist · Futures", year: "2026",
-    title: "Welcome to 2048",
-    challenge: "Using futures methods to make distant changes in mobility, culture, sports, and entertainment concrete enough to shape decisions today.",
-    role: "Sprint Lead", domain: "Futures", collaboration: "Design + technical teams", timeframe: "Placeholder",
-    methods: ["Futures", "Scenario Design", "Facilitation", "Artifact Prototyping"],
-    artifactIds: ["P07"], preview: "P07_Welcome_to_2048.png"
-  },
-  {
-    id: "E04", number: "04", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.png", kicker: "Design Strategist · Current Practice", year: "2025–2026",
-    title: "Reducing Maintenance Delays",
-    challenge: "Reframing a maintenance experience across documentation, physical work, software, and process instead of treating each touchpoint as a separate problem.",
-    role: "Design Strategist", domain: "Maintenance", collaboration: "Operators + engineers", timeframe: "Placeholder",
-    methods: ["Contextual Inquiry", "Process Mapping", "Prototyping", "Service Design"],
-    artifactIds: ["P06"], preview: "P06_Maintenance_Documentation.png"
-  },
-  {
-    id: "E05", number: "05", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.png", kicker: "Design Strategist · Human Systems", year: "2025",
-    title: "Enhancing the Cockpit Experience",
-    challenge: "Improving an operator experience inside a tightly coupled technical system where attention, controls, and system state all compete for limited bandwidth.",
-    role: "Design Strategist", domain: "Aviation", collaboration: "Engineering + operators", timeframe: "Placeholder",
-    methods: ["Human Factors", "Interface Research", "Concept Testing", "Systems Design"],
-    artifactIds: ["P05"], preview: "P05_Cockpit_Experience.png"
-  },
-  {
-    id: "E06", number: "06", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.png", kicker: "Design Strategist · Control Environments", year: "2024–2025",
-    title: "Designing Future Control Rooms",
-    challenge: "Exploring how watch floors and control rooms can better support shared awareness, handoffs, and high-tempo coordination across physical controls and team environments.",
-    role: "Design Strategist", domain: "Control Rooms", collaboration: "Operators + technical SMEs", timeframe: "Placeholder",
-    methods: ["Observation", "Interviewing", "Environment Mapping", "Experience Concepting"],
-    artifactIds: ["P03", "P04"], preview: "P03_Watch_Floor_Experience.png"
-  },
-  {
-    id: "E07", number: "07", organization: "NASA", orgLogo: "assets/orgs/nasa.png", kicker: "Undergraduate Researcher · NASA-Sponsored", year: "2021–2023",
-    title: "Imagining Futuristic Mars Habitats",
-    challenge: "Studying ISS operations, astronauts, and flight-control work to inform human-centered concepts for future long-duration Mars habitats.",
-    role: "Undergraduate Researcher / Designer", domain: "Space Habitats", collaboration: "NASA-sponsored student research", timeframe: "Multi-year research",
-    methods: ["Expert Interviews", "Systems Research", "XR Prototyping", "Mission Design"],
-    artifactIds: ["P01"], preview: "P01_ISS_Operations_Research.png"
-  },
-  {
-    id: "E08", number: "08", organization: "Purdue", orgLogo: "assets/orgs/purdue.png", kicker: "Sponsor + Mentor · Student Research", year: "2025–2026",
-    title: "Sponsored Research Studio",
-    challenge: "Framing emerging-technology questions for student teams — including XR + AI for mission control — and mentoring their path from ambiguity toward testable interventions.",
-    role: "Sponsor / Mentor", domain: "Emerging Technology", collaboration: "Purdue student research teams", timeframe: "Academic projects",
-    methods: ["Research Framing", "Mentorship", "Critique", "Concept Development"],
-    artifactIds: ["P02", "P09", "P10", "P12"], preview: "P02_Deep_Space_Mission_Design.png"
-  }
-];
+const { config: SITE_CONFIG, artifacts, experiences, studentProjects } = window.PORTFOLIO;
 
 const tourSteps = [
   {
     target: "#labStage",
-    html: "<strong>Hey — Jackson here.</strong> It's great to meet you. I solve problems in complex systems, creating solutions that work in the moments people need them most. You’re sitting at my desk; the objects around you map to real work, research, and experiments."
+    html: "I’m <strong>Jackson Murray</strong>, a design strategist at Johns Hopkins Applied Physics Laboratory. The objects on this desk connect to my work in cockpits, control rooms, autonomy, and future space habitats."
   },
   {
     target: ".experience-rail",
-    html: "If you want to check out my projects, use <strong>My Experiences</strong> on the right. I’ve kept the work chronological and tagged the context by sponsor so you can orient yourself quickly."
+    html: "Use <strong>My Experiences</strong> to open a project overview. Navy projects involving controlled information are available to discuss in a virtual or in-person conversation."
   },
   {
     targets: ".hotspot",
     mode: "hotspots",
-    html: "If you want to explore spatially, <strong>hover an object</strong>. Every highlighted artifact is interactive; hover for the scan and project number, then click to open the same project in the sidebar."
+    html: "<strong>Select an artifact</strong> to open its project in the sidebar. The Research tab holds my papers and posters, and the Resume tab contains my full resume."
   },
 ];
 
@@ -140,6 +49,7 @@ const dom = {
 };
 
 let selectedExperience = null;
+let experienceTrigger = null;
 let hoverExperience = null;
 let callTimerInterval = null;
 let callSeconds = 0;
@@ -417,7 +327,7 @@ function createHotspots() {
     button.addEventListener("mouseleave", clearHover);
     button.addEventListener("focus", () => setHover(artifact.experience));
     button.addEventListener("blur", clearHover);
-    button.addEventListener("click", () => selectExperience(artifact.experience));
+    button.addEventListener("click", () => selectExperience(artifact.experience, artifact.storyId));
     dom.hotspotLayer.appendChild(button);
   });
   positionScene();
@@ -513,54 +423,64 @@ function syncLinkedStates() {
   });
 }
 
-function selectExperience(experienceId) {
+function selectExperience(experienceId, storyId = "") {
   const exp = experienceById(experienceId);
   if (!exp) return;
+  experienceTrigger = document.activeElement;
   selectedExperience = experienceId;
   dom.helper.classList.add("is-hidden");
   syncLinkedStates();
-  renderInspector(exp);
+  renderInspector(exp, storyId);
   dom.indexView.classList.remove("is-active");
+  dom.indexView.inert = true;
+  dom.indexView.setAttribute("aria-hidden", "true");
   dom.inspectorView.classList.add("is-active");
+  dom.inspectorView.inert = false;
   dom.inspectorView.setAttribute("aria-hidden", "false");
-  if (window.innerWidth <= 820) dom.inspectorView.scrollIntoView({ behavior: "smooth", block: "start" });
+  dom.inspectorView.scrollTop = 0;
+  if (window.innerWidth <= 820) dom.inspectorView.scrollIntoView({ behavior: "instant", block: "start" });
+  dom.backToIndex.focus({ preventScroll: true });
 }
 
-function renderInspector(exp) {
-  const related = exp.artifactIds.map(artifactById).filter(Boolean);
-  const artifactLabel = related.length === 1 ? related[0].title : `${related.length} linked artifacts`;
+function contactFor(title) {
+  return `mailto:${SITE_CONFIG.contactEmail}?subject=${encodeURIComponent(`Portfolio conversation: ${title}`)}`;
+}
+
+function renderInspector(exp, storyId = "") {
+  const studentProject = exp.id === "E08" ? studentProjects.find(project => project.id === storyId) : null;
+  const notice = exp.access === "controlled"
+    ? `<aside class="controlled-notice" aria-label="Controlled information"><strong>Controlled information</strong><p>This work is best discussed in a virtual or in-person conversation.</p><a class="text-link" href="${contactFor(exp.title)}">Request a conversation ↗</a></aside>`
+    : "";
+  const action = exp.access === "public"
+    ? `<a class="primary-cta" href="project.html?id=${exp.id}${studentProject ? `#${studentProject.id}` : ""}"><span>${exp.ctaLabel || "EXPLORE THE SPRINT"}</span><span aria-hidden="true">→</span></a>`
+    : `<a class="primary-cta" href="${contactFor(exp.title)}"><span>LET’S TALK ABOUT THIS PROJECT</span><span aria-hidden="true">↗</span></a>`;
   dom.inspectorContent.innerHTML = `
     <div class="inspector__hero">
+      ${notice}
       <div class="inspector__org"><img src="${exp.orgLogo}" alt="" /><span>${exp.organization}</span></div>
-      <div class="inspector__id">EXPERIENCE ${exp.number} / ${artifactLabel}</div>
-      <h2 class="inspector__title">${exp.title}</h2>
-      <p class="inspector__challenge">${exp.challenge}</p>
+      <h2 class="inspector__title">${studentProject ? studentProject.title : exp.title}</h2>
+      <p class="inspector__challenge">${studentProject ? studentProject.problem : exp.challenge}</p>
       <div class="inspector__visual">
-        <img src="assets/artifacts/${exp.preview}" alt="Scene artifact representing ${exp.title}" />
+        <img src="${studentProject ? studentProject.image : `assets/artifacts/${exp.preview}`}" alt="${studentProject ? studentProject.imageAlt : `Scene artifact representing ${exp.title}`}" />
       </div>
     </div>
-    <div class="inspector__body">
-      <div class="inspector__facts">
-        <div class="fact"><small>ROLE</small><strong>${exp.role}</strong></div>
-        <div class="fact"><small>YEAR</small><strong>${exp.year}</strong></div>
-        <div class="fact"><small>DOMAIN</small><strong>${exp.domain}</strong></div>
-        <div class="fact"><small>COLLABORATION</small><strong>${exp.collaboration}</strong></div>
-      </div>
-      <p class="inspector__note">Placeholder preview content. Project-specific classification, disclosure boundaries, evidence, and outcomes will be explained inside the project story where they belong.</p>
-      <div class="chip-row">${exp.methods.map(method => `<span class="chip">${method}</span>`).join("")}</div>
-      <a class="primary-cta" href="project.html?id=${exp.id}">
-        <span>OPEN FIELD NOTES</span><span aria-hidden="true">→</span>
-      </a>
-    </div>
+    ${exp.access === "controlled" ? "" : `<div class="inspector__body">
+      ${studentProject ? `<p class="inspector__deliverables"><strong>Student deliverables</strong>${studentProject.deliverables}</p>` : ""}
+      ${action}
+    </div>`}
   `;
 }
 
 function returnToIndex() {
   dom.inspectorView.classList.remove("is-active");
+  dom.inspectorView.inert = true;
   dom.inspectorView.setAttribute("aria-hidden", "true");
   dom.indexView.classList.add("is-active");
+  dom.indexView.inert = false;
+  dom.indexView.setAttribute("aria-hidden", "false");
   selectedExperience = null;
   syncLinkedStates();
+  if (experienceTrigger && document.contains(experienceTrigger)) experienceTrigger.focus({ preventScroll: true });
 }
 
 function bootSequence() {

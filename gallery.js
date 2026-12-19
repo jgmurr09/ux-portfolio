@@ -76,8 +76,14 @@ window.setupGallery = (scope, title) => {
   find(".viewer-close").onclick = () => dialog.close();
   photo.onclick = zoom.onclick = () => setZoom(!stage.classList.contains("is-zoomed"));
   dialog.addEventListener("close", () => {
+    // A native dialog normally restores focus immediately. Its close event is
+    // queued, so the reader may already have moved to another control.
+    if (dialog.open) return;
     document.documentElement.classList.remove("viewer-open");
-    opener?.focus({ preventScroll: true });
+    if (document.activeElement === document.body || dialog.contains(document.activeElement)) {
+      opener?.focus({ preventScroll: true });
+    }
+    opener = null;
   });
   dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener("keydown", event => {

@@ -13,18 +13,21 @@ const SITE_CONFIG = {
 };
 
 const artifacts = [
-  { id: "P01", title: "Future Mars Habitat Research", experience: "E07", x: 95, y: 250, w: 320, h: 225, asset: "P01_ISS_Operations_Research.png" },
-  { id: "P02", title: "XR Mission Control + AI", experience: "E08", x: 200, y: 25, w: 200, h: 215, asset: "P02_Deep_Space_Mission_Design.png" },
-  { id: "P03", title: "Watch Floor Experience", experience: "E06", x: 420, y: 55, w: 535, h: 310, asset: "P03_Watch_Floor_Experience.png" },
-  { id: "P04", title: "Nuclear Reactor Control Room", experience: "E06", x: 1060, y: 655, w: 265, h: 205, asset: "P04_Reactor_Control_Room.png" },
-  { id: "P05", title: "Cockpit Experience", experience: "E05", x: 975, y: 25, w: 295, h: 360, asset: "P05_Cockpit_Experience.png" },
-  { id: "P06", title: "Maintenance Documentation", experience: "E04", x: 65, y: 685, w: 410, h: 280, asset: "P06_Maintenance_Documentation.png" },
-  { id: "P07", title: "Welcome to 2048", experience: "E03", x: 1295, y: 195, w: 180, h: 305, asset: "P07_Welcome_to_2048.png" },
-  { id: "P08", title: "AI Process Optimization", experience: "E02", x: 325, y: 495, w: 125, h: 155, asset: "P08_AI_Process_Optimization.png" },
-  { id: "P09", title: "Sustainable AI", experience: "E08", x: 1355, y: 640, w: 181, h: 260, asset: "P09_Sustainable_AI.png" },
-  { id: "P10", title: "Autonomous Vehicle Trust", experience: "E08", x: 385, y: 375, w: 190, h: 115, asset: "P10_Autonomous_Vehicle_Trust.png" },
-  { id: "P11", title: "Mission Planning", experience: "E01", x: 455, y: 690, w: 555, h: 265, asset: "P11_Mission_Planning.png" },
-  { id: "P12", title: "AI Misinformation", experience: "E08", x: 1395, y: 500, w: 115, h: 125, asset: "P12_AI_Misinformation.png" }
+  { id: "P01", title: "Future Mars Habitat Research", experience: "E07", x: 115, y: 258, w: 291, h: 218, asset: "P01_ISS_Operations_Research.png" },
+  { id: "P02", title: "XR Mission Control + AI", experience: "E08", x: 210, y: 27, w: 187, h: 211, asset: "P02_Deep_Space_Mission_Design.png" },
+  { id: "P03", title: "Watch Floor Experience", experience: "E06", x: 417, y: 29, w: 558, h: 355, asset: "P03_Watch_Floor_Experience.png" },
+  { id: "P04", title: "Nuclear Reactor Control Room", experience: "E06", x: 1080, y: 668, w: 280, h: 204, asset: "P04_Reactor_Control_Room.png" },
+  { id: "P05", title: "Cockpit Experience", experience: "E05", x: 979, y: 27, w: 290, h: 356, asset: "P05_Cockpit_Experience.png" },
+  { id: "P06", title: "Maintenance Documentation", experience: "E04", x: 107, y: 666, w: 381, h: 283, asset: "P06_Maintenance_Documentation.png" },
+  { id: "P07", title: "Welcome to 2048", experience: "E03", x: 1295, y: 196, w: 193, h: 292, asset: "P07_Welcome_to_2048.png" },
+  { id: "P08", title: "AI Process Optimization", experience: "E02", x: 332, y: 495, w: 127, h: 168, asset: "P08_AI_Process_Optimization.png" },
+  { id: "P09", title: "Sustainable AI", experience: "E08", x: 1361, y: 645, w: 122, h: 207, asset: "P09_Sustainable_AI.png" },
+  { id: "P10", title: "Tesla Model Y · Purdue UX Capstone", experience: "E09", x: 390, y: 392, w: 224, h: 97, asset: "P10_Autonomous_Vehicle_Trust.png" },
+  { id: "P11", title: "Mission Planning", experience: "E01", x: 490, y: 692, w: 538, h: 275, asset: "P11_Mission_Planning.png" },
+  { id: "P12", title: "AI Misinformation", experience: "E08", x: 1408, y: 512, w: 87, h: 93, asset: "P12_AI_Misinformation.png" },
+  { id: "P13", title: "Zebra Technologies", experience: "E10", x: 1269, y: 59, w: 105, h: 132 },
+  { id: "P14", title: "Conga Sign", experience: "E11", x: 1309, y: 510, w: 91, h: 92 },
+  { id: "P15", title: "Dental WebSmart", experience: "E12", x: 990, y: 417, w: 75, h: 84 }
 ];
 
 const experiences = [
@@ -90,14 +93,47 @@ const experiences = [
     challenge: "Sponsored projects in mission control, sustainable AI, autonomous transit, and misinformation.",
     role: "Sponsor / Mentor", domain: "Emerging Technology", collaboration: "Purdue student research teams", timeframe: "Academic projects",
     methods: ["Research Framing", "Mentorship", "Critique", "Concept Development"],
-    artifactIds: ["P02", "P09", "P10", "P12"], preview: "P02_Deep_Space_Mission_Design.png"
+    artifactIds: ["P02", "P09", "P12"], preview: "P02_Deep_Space_Mission_Design.png"
+  },
+  {
+    id: "E09", number: "09", organization: "Purdue", orgLogo: "assets/orgs/purdue.png", kicker: "UX Design Capstone", year: "Spring 2024",
+    title: "Driver Trust in the Tesla Model Y",
+    challenge: "What happens when the car drives past the turn you expected it to take? For my Purdue capstone, I explored how drivers could see a car’s next move sooner.",
+    artifactIds: ["P10"], story: "tesla", ctaLabel: "VIEW MY CAPSTONE",
+    cover: [{ file: "ride-along.jpeg", alt: "View from the back seat during a nighttime Tesla ride-along." }],
+    related: { href: "project.html?id=E08#autonomous-transit", label: "Autonomous campus transit", context: "Student project I sponsored at Purdue" }
+  },
+  {
+    id: "E10", number: "10", organization: "Zebra Technologies", orgLogo: "assets/orgs/zebra.webp", kicker: "UX Design Lead · Purdue", year: "Fall 2022",
+    title: "Finding Hospital Equipment",
+    challenge: "A nurse can walk all the way to the right floor and still find an EKG machine in use. Our team designed a way to check availability on a Zebra handheld before leaving the patient.",
+    artifactIds: ["P13"], story: "zebra", ctaLabel: "VIEW THE PROJECT",
+    cover: [
+      { file: "quick-search.webp", alt: "Zebra home screen with shortcuts to frequently needed equipment." },
+      { file: "floor-map.webp", alt: "A fifth-floor map with an EKG machine, its location and a nurse to contact." },
+      { file: "damage.webp", alt: "Report a damaged device by scanning its barcode." }
+    ]
+  },
+  {
+    id: "E11", number: "11", organization: "Conga", orgLogo: "assets/orgs/conga.webp", kicker: "UX Design Intern", year: "Summer 2022",
+    title: "Signing on a Phone",
+    challenge: "I followed a Conga Sign request from the person sending a document to the one signing it. One change I proposed fit in the first few characters of an email.",
+    artifactIds: ["P14"], story: "conga", ctaLabel: "VIEW THE INTERNSHIP",
+    cover: [{ file: "request.webp", alt: "Original signing email and proposed Conga Sign email with Due 7/31 at the start of the subject line." }]
+  },
+  {
+    id: "E12", number: "12", organization: "Dental WebSmart", orgLogo: "assets/orgs/dental-websmart.webp", kicker: "UX Designer · Purdue", year: "Spring 2021",
+    title: "Getting Dental Practices Paid",
+    challenge: "Each insurer had its own application for electronic payments. We designed a way for office managers to gather the paperwork once and pick up where they left off.",
+    artifactIds: ["P15"], story: "dental-websmart", ctaLabel: "VIEW THE PROJECT",
+    cover: [{ file: "carriers.webp", alt: "Dental WebSmart prototype listing insurance carriers and each application’s status." }]
   }
 ];
 
 
 // Disclosure applies to the sidebar, scene hotspots, and direct project routes.
 experiences.forEach(experience => {
-  experience.access = ["E03", "E07", "E08"].includes(experience.id) ? "public" :
+  experience.access = ["E03", "E07", "E08", "E09", "E10", "E11", "E12"].includes(experience.id) ? "public" :
     experience.organization === "U.S. Navy" ? "controlled" : "pending";
 });
 experiences.find(experience => experience.id === "E03").projectUrl = "https://jgmurr09.github.io/welcome-to-2048/";
@@ -139,7 +175,7 @@ const studentProjects = [
     gallery: [{ image: "assets/student-projects/ai-footprint-estimator.png", alt: "Student prototype of a personal AI impact estimator with usage sliders and illustrative estimates.", caption: "STUDENT ESTIMATOR CONCEPT / ILLUSTRATIVE ESTIMATES" }]
   },
   {
-    id: "autonomous-transit", artifactId: "P10", title: "Autonomous campus transit", category: "CAMPUS TRANSPORT / 2040", year: "SPRING 2025",
+    id: "autonomous-transit", title: "Autonomous campus transit", category: "CAMPUS TRANSPORT / 2040", year: "SPRING 2025",
     problem: "Autonomous vehicles need to coexist safely with pedestrians, cyclists, and other campus road users.",
     deliverables: "A 2040 campus ecosystem map, vehicle prototype, design fiction vignette, and phased policy recommendations for autonomous transit.",
     image: "assets/student-projects/autonomous-transit-map.png",

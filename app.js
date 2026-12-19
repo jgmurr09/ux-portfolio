@@ -479,6 +479,7 @@ function renderInspector(exp, storyId = "") {
     ${exp.access === "controlled" ? "" : `<div class="inspector__body">
       ${studentProject ? `<p class="inspector__deliverables"><strong>Student deliverables</strong>${studentProject.deliverables}</p>` : ""}
       ${action}
+      ${exp.access === "public" && exp.projectUrl ? `<a class="text-link inspector__live" href="${exp.projectUrl}" target="_blank" rel="noopener noreferrer">Explore the live app <span aria-hidden="true">↗</span></a>` : ""}
       ${exp.related ? `<div class="inspector__related"><span>${exp.related.context}</span><a class="text-link" href="${exp.related.href}">${exp.related.label} →</a></div>` : ""}
     </div>`}
   `;

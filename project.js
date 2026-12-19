@@ -26,6 +26,63 @@
     if (exp.access !== "controlled") root.insertAdjacentHTML("beforeend", `<a class="text-link" href="${escape(contact)}">Ask about this project ↗</a>`);
     return;
   }
+  // Show the original public materials only after the shared disclosure check.
+  if (exp.story && window.PROJECT_STORIES[exp.story]) {
+    const story = window.PROJECT_STORIES[exp.story];
+    const folder = `assets/stories/${exp.story}/`;
+    const next = experiences.find(item => item.id === story.next);
+    const back = document.querySelector(".project-back");
+    back.href = `index.html#${exp.id}`;
+    const prose = paragraphs => paragraphs.map(text => `<p>${escape(text)}</p>`).join("");
+    const media = (item, lazy = true) => {
+      const src = escape(folder + item.file);
+      return `<a href="${src}" data-photo data-caption="${escape(item.caption || item.alt)}" aria-label="Enlarge image. ${escape(item.alt)}">
+        <img src="${src}" alt="${escape(item.alt)}" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'}>
+      </a>`;
+    };
+    const [feature, ...archive] = story.figures;
+    const downloads = (story.resources || []).map(item =>
+      `<a class="text-link" target="_blank" rel="noopener noreferrer" href="${escape(folder + item.file)}">${escape(item.label)} <span>PDF · ${escape(item.info)} ↗</span></a>`
+    ).join("");
+    const count = archive.length;
+    root.innerHTML = `
+      <article class="story story--${escape(exp.story)}" aria-labelledby="storyTitle">
+        <header class="story-opening">
+          <div class="story-copy">
+            <p class="section-label">${escape(story.context)}</p>
+            <h1 id="storyTitle">${escape(story.title)}</h1>
+            ${prose(story.intro)}
+          </div>
+          <figure class="story-cover">
+            <div class="story-paper">${exp.cover.map(item => media(item, false)).join("")}</div>
+            <figcaption>${escape(story.caption)}</figcaption>
+          </figure>
+        </header>
+        <section class="story-work" aria-labelledby="storyHeading">
+          <div class="story-copy">
+            <h2 id="storyHeading">${escape(story.heading)}</h2>
+            ${prose(story.body)}
+            ${downloads ? `<div class="story-downloads">${downloads}</div>` : ""}
+            ${story.credit ? `<details class="story-credits"><summary>${exp.story === "conga" ? "Team and design system work" : "Project team"}</summary><p>${escape(story.credit)}</p></details>` : ""}
+          </div>
+          <figure class="story-feature">
+            <div class="story-paper">${media(feature)}</div>
+            <figcaption>${escape(feature.caption)}</figcaption>
+          </figure>
+        </section>
+        <div class="story-archive">
+          ${archive.map(item => `<a href="${escape(folder + item.file)}" data-photo data-caption="${escape(item.caption)}" data-alt="${escape(item.alt)}" hidden></a>`).join("")}
+          <button type="button" class="text-link gallery-open" data-show-album="${exp.cover.length + 1}">View ${count} more project images <span aria-hidden="true">↗</span></button>
+          ${exp.related ? `<a class="text-link" href="${escape(exp.related.href)}">Also at Purdue · ${escape(exp.related.label)} →</a>` : ""}
+        </div>
+        <footer class="story-footer">
+          <a href="${back.getAttribute("href")}" class="text-link">← Back to experiences</a>
+          <a href="project.html?id=${next.id}" class="story-next"><span>Next project</span>${escape(next.title)} →</a>
+        </footer>
+      </article>`;
+    window.setupGallery(root, exp.title);
+    return;
+  }
   if (exp.id === "E07") {
     const paper = nasaResearch.publication;
     root.insertAdjacentHTML("beforeend", `
@@ -59,6 +116,7 @@
               <h2 id="${escape(project.id)}-title">${escape(project.title)}</h2>
               <p class="student-problem"><strong>Problem</strong>${escape(project.problem)}</p>
               <p class="student-deliverables"><strong>Student deliverables</strong>${escape(project.deliverables)}</p>
+              ${project.id === "autonomous-transit" ? '<a class="text-link student-related" href="project.html?id=E09">My earlier Tesla Model Y capstone →</a>' : ""}
               <details class="student-resources"><summary>Artifacts and credits</summary>
                 <div class="student-resource-links">${linksFor(project.links)}</div>
                 ${(project.gallery || []).map(item => `<figure class="student-gallery"><a href="${escape(item.image)}" target="_blank" rel="noopener noreferrer"><img src="${escape(item.image)}" alt="${escape(item.alt)}" loading="lazy"></a><figcaption>${escape(item.caption)}</figcaption></figure>`).join("")}

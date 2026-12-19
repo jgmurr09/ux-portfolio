@@ -40,6 +40,35 @@
       </a>`;
     };
 
+    function illustration(item) {
+      if (item.companion) {
+        return `<div class="story-paper story-screens">${media(item)}${media(item.companion)}</div>`;
+      }
+      const cast = item.portraits ? `
+        <div class="story-portraits">${item.portraits.map(person => `
+          <div>${media(person)}<span>${escape(person.label)}</span></div>`).join("")}
+        </div>` : "";
+      return `<div class="story-paper">${media(item)}</div>${cast}`;
+    }
+    function liveProject(label, href = exp.projectUrl, kind = "text-link") {
+      if (!href) return "";
+      return `<a class="${kind} story-live" href="${escape(href)}" target="_blank" rel="noopener noreferrer">${escape(label)} <span aria-hidden="true">↗</span></a>`;
+    }
+    // Links open the publications hosted alongside the public app.
+    function publications(items) {
+      if (!items?.length) return "";
+      return `<nav class="story-publications" aria-label="Event publications">
+        ${items.map(item => {
+          const href = new URL("assets/event/" + item.document + ".pdf", exp.projectUrl);
+          return `<a href="${escape(href)}" target="_blank" rel="noopener noreferrer">
+            <img loading="lazy" src="${escape(folder + item.file)}" alt="">
+            <span><strong>${escape(item.title)} <span aria-hidden="true">↗</span></strong>
+            ${escape(item.detail)}<small>PDF · ${escape(item.size)}</small></span>
+          </a>`;
+        }).join("")}
+      </nav>`;
+    }
+
     // Each figure stays in the shared, zoomable gallery, including inactive tabs.
     function figures(chapter, index) {
       const items = chapter.figures;
@@ -55,7 +84,7 @@
         ${items.map((item, i) => `
           <div ${multiple ? `role="tabpanel" id="${id}-panel-${i}" aria-labelledby="${id}-tab-${i}"` : ""} ${i ? "hidden" : ""}>
             <figure>
-              <div class="story-paper">${media(item)}</div>
+              ${illustration(item)}
               <figcaption>${escape(item.caption)}</figcaption>
             </figure>
           </div>`).join("")}
@@ -90,12 +119,14 @@
           </div>
           <div class="story-body">
             ${prose(chapter.body)}
+            ${chapter.action ? liveProject(chapter.action, chapter.href) : ""}
             ${end && resources ? `<div class="story-downloads">${resources}</div>` : ""}
             ${end && story.credit ? `<details class="story-credits"><summary>Project team</summary><p>${escape(story.credit)}</p></details>` : ""}
           </div>
         </div>
         ${figures(chapter, index)}
         ${ratings(chapter.table)}
+        ${publications(chapter.publications)}
       </section>`;
     }
     const overview = [["My role", story.role], ["Team", story.team], ["Timeline", story.timeline], ["Deliverables", story.outputs]];
@@ -107,6 +138,7 @@
             <h1 id="storyTitle">${escape(story.title)}</h1>
             <p>${escape(story.lead)}</p>
             <div class="story-challenge"><h2>The challenge</h2><p>${escape(story.challenge)}</p></div>
+            ${liveProject("Explore the live app", exp.projectUrl, "action-link")}
           </div>
           <figure class="story-cover">
             <div class="story-paper">${(story.cover || exp.cover).map(item => media(item, false)).join("")}</div>
@@ -151,13 +183,16 @@
     });
     // Give wide diagrams an explicit zoom control, especially useful on touchscreens.
     root.querySelectorAll("a[data-photo]").forEach((link, index) => {
-      const caption = link.closest(".story-chapter--wide")?.querySelector("figcaption");
+      if (!link.closest(".story-chapter--wide")) return;
+      const caption = link.closest("figure")?.querySelector("figcaption");
       if (!caption) return;
       const button = document.createElement("button");
       button.type = "button";
       button.className = "text-link gallery-open";
       button.dataset.showAlbum = String(index);
-      button.textContent = "Enlarge ↗";
+      const screen = link.closest(".story-screens");
+      const target = screen ? (link === screen.firstElementChild ? " desktop" : " kiosk") : "";
+      button.textContent = `Enlarge${target} ↗`;
       caption.append(button);
     });
     window.setupGallery(root, exp.title);
@@ -190,9 +225,4 @@
     if (selected) requestAnimationFrame(() => document.getElementById(selected.id).scrollIntoView({ block: "start" }));
     return;
   }
-  root.insertAdjacentHTML("beforeend", `
-    <section class="sprint-overview" aria-labelledby="sprintTitle">
-      <figure class="sprint-artifact"><img src="assets/artifacts/P07_Welcome_to_2048.png" alt="Illustrated artifact for the Welcome to 2048 futures project"></figure>
-      <div class="sprint-notes"><h2 id="sprintTitle">An interactive world set in 2048</h2><p>I led the futures design track and built an experience with a world map, fictional personas, imagined technologies, and a day planning activity to help participants discuss possible futures.</p><a class="action-link" href="${escape(exp.projectUrl)}" target="_blank" rel="noopener noreferrer">EXPLORE 2048 <span aria-hidden="true">↗</span></a></div>
-    </section>`);
 })();

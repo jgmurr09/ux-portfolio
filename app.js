@@ -1,3 +1,5 @@
+const stackedLayout = window.matchMedia("(max-width: 820px), (orientation: portrait)");
+const quietStart = stackedLayout.matches || window.matchMedia("(pointer: coarse)").matches;
 const BASE_SCENE = { width: 1536, height: 1024 };
 
 const { config: SITE_CONFIG, artifacts, experiences, studentProjects } = window.PORTFOLIO;
@@ -9,12 +11,12 @@ const tourSteps = [
   },
   {
     target: ".experience-rail",
-    html: "Use <strong>My Experiences</strong> to open a project overview. The Navy projects are available to discuss in over conversation."
+    html: "Use <strong>My Experiences</strong> to open a project overview. I can walk you through the Navy work in conversation."
   },
   {
     targets: ".hotspot",
     mode: "hotspots",
-    html: "<strong>Select an artifact</strong> to open its project in the sidebar. The Research tab holds my papers and posters, and the Resume tab contains my full resume."
+    html: "<strong>Select an artifact</strong> to open a project overview. The Research tab holds my papers and posters, and the Resume tab contains my full resume."
   },
 ];
 
@@ -61,7 +63,7 @@ const audioState = {
   ringtoneAudio: null,
   musicAudio: null,
   talkingAudio: null,
-  soundEnabled: localStorage.getItem(SITE_CONFIG.soundEnabledKey) !== "0",
+  soundEnabled: !quietStart && localStorage.getItem(SITE_CONFIG.soundEnabledKey) !== "0",
   unlockBound: false,
   musicProgressTimer: null,
   typingToken: 0,
@@ -100,7 +102,7 @@ function rampVolume(audio, target, duration = 700, pauseWhenDone = false) {
 
   return new Promise(resolve => {
     const step = now => {
-      const progress = Math.min(1, (now - startTime) / Math.max(duration, 1));
+      const progress = Math.max(0, Math.min(1, (now - startTime) / Math.max(duration, 1)));
       audio.volume = startVolume + (target - startVolume) * progress;
       if (progress < 1) {
         requestAnimationFrame(step);
@@ -173,7 +175,8 @@ function prepareAudioMedia() {
 
 function toggleSound(forceValue) {
   audioState.soundEnabled = typeof forceValue === "boolean" ? forceValue : !audioState.soundEnabled;
-  persistSoundPreference();
+  if (audioState.soundEnabled && !audioState.musicAudio) prepareAudioMedia();
+  if (!quietStart) persistSoundPreference();
   updateSoundToggleUI();
 
   if (!audioState.soundEnabled) {
@@ -323,11 +326,11 @@ function createHotspots() {
       <span class="hotspot__marker" aria-hidden="true">${exp.number}</span>
       <span class="hotspot__label" aria-hidden="true">${exp.number} / ${artifact.title}</span>
     `;
-    button.addEventListener("mouseenter", () => setHover(artifact.experience));
+    button.addEventListener("mouseenter", () => setHover(artifact.experience, true));
     button.addEventListener("mouseleave", clearHover);
-    button.addEventListener("focus", () => setHover(artifact.experience));
+    button.addEventListener("focus", () => setHover(artifact.experience, true));
     button.addEventListener("blur", clearHover);
-    button.addEventListener("click", () => selectExperience(artifact.experience, artifact.storyId));
+    button.addEventListener("click", () => selectExperience(artifact.experience, artifact.storyId, button));
     dom.hotspotLayer.appendChild(button);
   });
   positionScene();
@@ -353,17 +356,18 @@ function createExperienceList() {
     button.addEventListener("mouseleave", clearHover);
     button.addEventListener("focus", () => setHover(exp.id));
     button.addEventListener("blur", clearHover);
-    button.addEventListener("click", () => selectExperience(exp.id));
+    button.addEventListener("click", () => selectExperience(exp.id, "", button));
     dom.experienceList.appendChild(button);
   });
 }
 
 function positionScene() {
   if (!dom.stage || !dom.sceneImage) return;
-  if (window.innerWidth <= 820) return;
-
   const rect = dom.stage.getBoundingClientRect();
-  const scale = Math.max(rect.width / BASE_SCENE.width, rect.height / BASE_SCENE.height);
+  // The Polaroid and signature sit close to the edges. Only crop the outer
+  // margins of the illustration, then center it on especially wide or tall screens.
+  const cover = Math.max(rect.width / BASE_SCENE.width, rect.height / BASE_SCENE.height);
+  const scale = Math.min(cover, rect.width / 1472, rect.height / 984);
   const renderedWidth = BASE_SCENE.width * scale;
   const renderedHeight = BASE_SCENE.height * scale;
   const offsetX = (rect.width - renderedWidth) / 2;
@@ -375,11 +379,13 @@ function positionScene() {
 
   document.querySelectorAll(".hotspot").forEach(node => {
     const artifact = artifactById(node.dataset.artifact);
+    const w = Math.max(24, artifact.w * scale);
+    const h = Math.max(24, artifact.h * scale);
     Object.assign(node.style, {
-      left: `${offsetX + artifact.x * scale}px`,
-      top: `${offsetY + artifact.y * scale}px`,
-      width: `${artifact.w * scale}px`,
-      height: `${artifact.h * scale}px`
+      left: `${offsetX + (artifact.x + artifact.w / 2) * scale - w / 2}px`,
+      top: `${offsetY + (artifact.y + artifact.h / 2) * scale - h / 2}px`,
+      width: `${w}px`,
+      height: `${h}px`
     });
   });
 
@@ -403,7 +409,11 @@ function clampHotspotLabels() {
   });
 }
 
-function setHover(experienceId) {
+function setHover(experienceId, fromScene = false) {
+  if (fromScene && !selectedExperience && !stackedLayout.matches) {
+    const item = dom.experienceList.querySelector(`[data-experience="${experienceId}"]`);
+    item?.scrollIntoView({ block: "nearest" });
+  }
   hoverExperience = experienceId;
   syncLinkedStates();
 }
@@ -423,10 +433,10 @@ function syncLinkedStates() {
   });
 }
 
-function selectExperience(experienceId, storyId = "") {
+function selectExperience(experienceId, storyId = "", trigger = document.activeElement) {
   const exp = experienceById(experienceId);
   if (!exp) return;
-  experienceTrigger = document.activeElement;
+  experienceTrigger = trigger;
   selectedExperience = experienceId;
   dom.helper.classList.add("is-hidden");
   syncLinkedStates();
@@ -438,7 +448,7 @@ function selectExperience(experienceId, storyId = "") {
   dom.inspectorView.inert = false;
   dom.inspectorView.setAttribute("aria-hidden", "false");
   dom.inspectorView.scrollTop = 0;
-  if (window.innerWidth <= 820) dom.inspectorView.scrollIntoView({ behavior: "instant", block: "start" });
+  if (stackedLayout.matches) dom.inspectorView.scrollIntoView({ block: "start" });
   dom.backToIndex.focus({ preventScroll: true });
 }
 
@@ -454,19 +464,22 @@ function renderInspector(exp, storyId = "") {
   const action = exp.access === "public"
     ? `<a class="primary-cta" href="project.html?id=${exp.id}${studentProject ? `#${studentProject.id}` : ""}"><span>${exp.ctaLabel || "EXPLORE THE SPRINT"}</span><span aria-hidden="true">→</span></a>`
     : `<a class="primary-cta" href="${contactFor(exp.title)}"><span>LET’S TALK ABOUT THIS PROJECT</span><span aria-hidden="true">↗</span></a>`;
+  const visual = exp.cover
+    ? exp.cover.map(image => `<img src="assets/stories/${exp.story}/${image.file}" alt="${image.alt}">`).join("")
+    : `<img src="${studentProject ? studentProject.image : `assets/artifacts/${exp.preview}`}" alt="${studentProject ? studentProject.imageAlt : `Scene artifact representing ${exp.title}`}" />`;
   dom.inspectorContent.innerHTML = `
     <div class="inspector__hero">
       ${notice}
       <div class="inspector__org"><img src="${exp.orgLogo}" alt="" /><span>${exp.organization}</span></div>
       <h2 class="inspector__title">${studentProject ? studentProject.title : exp.title}</h2>
       <p class="inspector__challenge">${studentProject ? studentProject.problem : exp.challenge}</p>
-      <div class="inspector__visual">
-        <img src="${studentProject ? studentProject.image : `assets/artifacts/${exp.preview}`}" alt="${studentProject ? studentProject.imageAlt : `Scene artifact representing ${exp.title}`}" />
-      </div>
+      <div class="inspector__visual${exp.story ? " story-preview story-preview--" + exp.story : ""}">${visual}</div>
+      ${exp.story ? `<p class="inspector__role">${exp.kicker} · ${exp.year}</p>` : ""}
     </div>
     ${exp.access === "controlled" ? "" : `<div class="inspector__body">
       ${studentProject ? `<p class="inspector__deliverables"><strong>Student deliverables</strong>${studentProject.deliverables}</p>` : ""}
       ${action}
+      ${exp.related ? `<div class="inspector__related"><span>${exp.related.context}</span><a class="text-link" href="${exp.related.href}">${exp.related.label} →</a></div>` : ""}
     </div>`}
   `;
 }
@@ -480,7 +493,10 @@ function returnToIndex() {
   dom.indexView.setAttribute("aria-hidden", "false");
   selectedExperience = null;
   syncLinkedStates();
-  if (experienceTrigger && document.contains(experienceTrigger)) experienceTrigger.focus({ preventScroll: true });
+  if (experienceTrigger && document.contains(experienceTrigger)) {
+    experienceTrigger.focus({ preventScroll: true });
+    experienceTrigger.scrollIntoView({ block: stackedLayout.matches ? "center" : "nearest" });
+  }
 }
 
 function bootSequence() {
@@ -619,7 +635,7 @@ function init() {
   createHotspots();
   createExperienceList();
   prepareProfessionalHeadshot();
-  prepareAudioMedia();
+  if (audioState.soundEnabled) prepareAudioMedia();
   bindAudioUnlock();
   updateSoundToggleUI();
   dom.cameraLink.href = SITE_CONFIG.photographyUrl;
@@ -640,7 +656,15 @@ function init() {
     if (event.key === "Escape" && !dom.callPanel.hidden) return endCall();
     if (event.key === "Escape" && dom.inspectorView.classList.contains("is-active")) returnToIndex();
   });
-  const introAlreadySeen = Boolean(localStorage.getItem(SITE_CONFIG.introStorageKey));
+  const requested = experienceById(location.hash.slice(1));
+  const introAlreadySeen = quietStart || requested || Boolean(localStorage.getItem(SITE_CONFIG.introStorageKey));
+  if (requested) {
+    const button = dom.experienceList.querySelector(`[data-experience="${requested.id}"]`);
+    requestAnimationFrame(() => {
+      button.scrollIntoView({ block: "center" });
+      button.focus({ preventScroll: true });
+    });
+  }
   if (!introAlreadySeen && dom.welcomeGate) dom.welcomeGate.hidden = false;
   else if (!introAlreadySeen) showIncomingCall(false);
 

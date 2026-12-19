@@ -30,9 +30,18 @@ const artifacts = [
   { id: "P15", title: "Dental WebSmart", experience: "E12", x: 990, y: 417, w: 75, h: 84 }
 ];
 
+// Local originals for the experience list and inspector. The Tesla mark identifies
+// the Model Y studied for the independent Purdue project. Purdue is the institution.
+// navy.svg             https://www.navy.com/themes/custom/navycom/logo.svg
+// nasa.svg             https://www.nasa.gov/wp-content/themes/nasa/assets/images/nasa-logo.svg
+// purdue.svg           https://www.purdue.edu/home/wp-content/themes/purdue-home-theme-beta/imgs/PU-V.svg
+// tesla.svg            https://upload.wikimedia.org/wikipedia/commons/b/bd/Tesla_Motors.svg
+// zebra.svg            https://www.zebra.com/content/dam/zebra_dam/global/graphics/logos/Zebra-Logo-horizontal.svg
+// conga.svg            https://conga.com/themes/custom/conga/assets/images/conga-logo.svg
+// dental-websmart.png  https://www.dentalwebsmart.com/images/logo.png
 const experiences = [
   {
-    id: "E01", number: "01", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.png", kicker: "Design Strategist · Current Practice", year: "2026",
+    id: "E01", number: "01", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.svg", kicker: "Design Strategist · Current Practice", year: "2026",
     title: "Supporting Mission Planning",
     challenge: "Mapped planning workflows and partnered with developers in weekly usability reviews to align fleet software with operators’ needs and mental models.",
     role: "Design Strategist", domain: "Mission Systems", collaboration: "Multidisciplinary team", timeframe: "Project overview",
@@ -40,7 +49,7 @@ const experiences = [
     artifactIds: ["P11"], preview: "P11_Mission_Planning.png"
   },
   {
-    id: "E02", number: "02", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.png", kicker: "Design Strategist · Current Practice", year: "2026",
+    id: "E02", number: "02", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.svg", kicker: "Design Strategist · Current Practice", year: "2026",
     title: "AI Process Optimization",
     challenge: "Translated officer interviews into workflows and user needs, then partnered with developers on AI assisted querying and visualization across siloed data.",
     role: "Design Strategist", domain: "Process + AI", collaboration: "Cross-functional", timeframe: "Project overview",
@@ -48,7 +57,7 @@ const experiences = [
     artifactIds: ["P08"], preview: "P08_AI_Process_Optimization.png"
   },
   {
-    id: "E03", number: "03", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.png", kicker: "Design Strategist · Futures", year: "2026",
+    id: "E03", number: "03", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.svg", kicker: "Design Strategist · Futures", year: "2026",
     title: "Future World Sprint: Welcome to 2048",
     challenge: "Using futures methods to make distant changes in mobility, culture, sports, and entertainment concrete enough to shape decisions today.",
     role: "Sprint Lead", domain: "Futures", collaboration: "Design + technical teams", timeframe: "Project overview",
@@ -56,7 +65,7 @@ const experiences = [
     artifactIds: ["P07"], preview: "P07_Welcome_to_2048.png"
   },
   {
-    id: "E04", number: "04", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.png", kicker: "Design Strategist · Current Practice", year: "2025–2026",
+    id: "E04", number: "04", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.svg", kicker: "Design Strategist · Current Practice", year: "2025–2026",
     title: "Reducing Maintenance Delays",
     challenge: "Led design for maintenance modernization, mapping the process and creating transition materials to align stakeholders and guide implementation.",
     role: "Design Strategist", domain: "Maintenance", collaboration: "Operators + engineers", timeframe: "Project overview",
@@ -64,7 +73,7 @@ const experiences = [
     artifactIds: ["P06"], preview: "P06_Maintenance_Documentation.png"
   },
   {
-    id: "E05", number: "05", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.png", kicker: "Design Strategist · Human Systems", year: "2025",
+    id: "E05", number: "05", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.svg", kicker: "Design Strategist · Human Systems", year: "2025",
     title: "Enhancing the Cockpit Experience",
     challenge: "Led cockpit design activities with pilots and engineers, turning operator needs into concepts for a complex control environment.",
     role: "Design Strategist", domain: "Aviation", collaboration: "Engineering + operators", timeframe: "Project overview",
@@ -72,7 +81,7 @@ const experiences = [
     artifactIds: ["P05"], preview: "P05_Cockpit_Experience.png"
   },
   {
-    id: "E06", number: "06", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.png", kicker: "Design Strategist · Control Environments", year: "2024–2025",
+    id: "E06", number: "06", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.svg", kicker: "Design Strategist · Control Environments", year: "2024–2025",
     title: "Designing Future Control Rooms",
     challenge: "Brought operator research, resilience framing, storyboards, and concept cards into design sprints for future watch floors and control rooms.",
     role: "Design Strategist", domain: "Control Rooms", collaboration: "Operators + technical SMEs", timeframe: "Project overview",
@@ -80,15 +89,16 @@ const experiences = [
     artifactIds: ["P03", "P04"], preview: "P03_Watch_Floor_Experience.png"
   },
   {
-    id: "E07", number: "07", organization: "NASA", orgLogo: "assets/orgs/nasa.png", kicker: "Undergraduate Researcher · NASA Funded", year: "2021 to 2024",
+    id: "E07", number: "07", organization: "NASA", orgLogo: "assets/orgs/nasa.svg", kicker: "Undergraduate Researcher · NASA Funded", year: "2021 to 2024",
     title: "Imagining Futuristic Mars Habitats",
     challenge: "Exploring how astronauts can recognize and respond to anomalies when Mission Control cannot provide immediate support.",
     role: "Undergraduate Researcher / Designer", domain: "Space Habitats", collaboration: "Purdue RETH Institute", timeframe: "Three years of research",
     methods: ["Expert Interviews", "Qualitative Coding", "Scenario Design", "Interface Concepts"],
-    artifactIds: ["P01"], preview: "P01_ISS_Operations_Research.png"
+    artifactIds: ["P01"], preview: "P01_ISS_Operations_Research.png", story: "nasa",
+    cover: [{ file: "habitat.webp", alt: "An illustration of two astronauts outside a landing vehicle on Mars." }]
   },
   {
-    id: "E08", number: "08", organization: "Purdue", orgLogo: "assets/orgs/purdue.png", kicker: "Sponsor + Mentor · Student Research", year: "2025 to 2026",
+    id: "E08", number: "08", organization: "Purdue", orgLogo: "assets/orgs/purdue.svg", kicker: "Sponsor + Mentor · Student Research", year: "2025 to 2026",
     title: "Purdue Student Projects",
     challenge: "Sponsored projects in mission control, sustainable AI, autonomous transit, and misinformation.",
     role: "Sponsor / Mentor", domain: "Emerging Technology", collaboration: "Purdue student research teams", timeframe: "Academic projects",
@@ -96,7 +106,7 @@ const experiences = [
     artifactIds: ["P02", "P09", "P12"], preview: "P02_Deep_Space_Mission_Design.png"
   },
   {
-    id: "E09", number: "09", organization: "Purdue", orgLogo: "assets/orgs/purdue.png", kicker: "UX Design Capstone", year: "Spring 2024",
+    id: "E09", number: "09", organization: "Purdue", orgLogo: "assets/orgs/tesla.svg", kicker: "Independent UX Capstone", year: "Spring 2024",
     title: "Driver Trust in the Tesla Model Y",
     challenge: "What happens when the car drives past the turn you expected it to take? For my Purdue capstone, I explored how drivers could see a car’s next move sooner.",
     artifactIds: ["P10"], story: "tesla", ctaLabel: "VIEW MY CAPSTONE",
@@ -104,7 +114,7 @@ const experiences = [
     related: { href: "project.html?id=E08#autonomous-transit", label: "Autonomous campus transit", context: "Student project I sponsored at Purdue" }
   },
   {
-    id: "E10", number: "10", organization: "Zebra Technologies", orgLogo: "assets/orgs/zebra.webp", kicker: "UX Design Lead · Purdue", year: "Fall 2022",
+    id: "E10", number: "10", organization: "Zebra Technologies", orgLogo: "assets/orgs/zebra.svg", kicker: "UX Design Lead · Purdue", year: "Fall 2022",
     title: "Finding Hospital Equipment",
     challenge: "A nurse can walk all the way to the right floor and still find an EKG machine in use. Our team designed a way to check availability on a Zebra handheld before leaving the patient.",
     artifactIds: ["P13"], story: "zebra", ctaLabel: "VIEW THE PROJECT",
@@ -115,14 +125,14 @@ const experiences = [
     ]
   },
   {
-    id: "E11", number: "11", organization: "Conga", orgLogo: "assets/orgs/conga.webp", kicker: "UX Design Intern", year: "Summer 2022",
+    id: "E11", number: "11", organization: "Conga", orgLogo: "assets/orgs/conga.svg", kicker: "UX Design Intern", year: "Summer 2022",
     title: "Signing on a Phone",
     challenge: "I followed a Conga Sign request from the person sending a document to the one signing it. One change I proposed fit in the first few characters of an email.",
     artifactIds: ["P14"], story: "conga", ctaLabel: "VIEW THE INTERNSHIP",
     cover: [{ file: "request.webp", alt: "Original signing email and proposed Conga Sign email with Due 7/31 at the start of the subject line." }]
   },
   {
-    id: "E12", number: "12", organization: "Dental WebSmart", orgLogo: "assets/orgs/dental-websmart.webp", kicker: "UX Designer · Purdue", year: "Spring 2021",
+    id: "E12", number: "12", organization: "Dental WebSmart", orgLogo: "assets/orgs/dental-websmart.png", kicker: "UX Designer · Purdue", year: "Spring 2021",
     title: "Getting Dental Practices Paid",
     challenge: "Each insurer had its own application for electronic payments. We designed a way for office managers to gather the paperwork once and pick up where they left off.",
     artifactIds: ["P15"], story: "dental-websmart", ctaLabel: "VIEW THE PROJECT",
@@ -349,6 +359,7 @@ const nasaResearch = {
   designExploration: "We used insights from ISS operations to explore future Mars displays and crew experiences.",
   themes: ["Resilience", "Awareness", "Robotics"],
   reflection: "This work shaped how I approach complex systems and strengthened my interest in deeper research.",
+  poster: research.find(item => item.id === "R06"),
   publication: research.find(item => item.id === "R07"),
   paperPreview: "assets/nasa-research/adaptive-performance-preview.png"
 };

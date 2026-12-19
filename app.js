@@ -64,14 +64,15 @@ const audioState = {
   musicAudio: null,
   talkingAudio: null,
   soundEnabled: !quietStart && localStorage.getItem(SITE_CONFIG.soundEnabledKey) !== "0",
-  unlockBound: false,
   musicProgressTimer: null,
   typingToken: 0,
   ringNeedsUnlock: false
 };
 
 function experienceById(id) { return experiences.find(e => e.id === id); }
-function artifactById(id) { return artifacts.find(a => a.id === id); }
+const hotspots = new Map();
+const rows = new Map();
+const linkedNodes = new Map(experiences.map(exp => [exp.id, []]));
 
 function updateSoundToggleUI() {
   if (!dom.soundToggle) return;
@@ -116,58 +117,49 @@ function rampVolume(audio, target, duration = 700, pauseWhenDone = false) {
   });
 }
 
+// Create each track only when its part of the experience starts. In particular,
+// entering the lab shouldn't compete with an 8.9 MB music download.
+function createTrack(src, volume, loop = false) {
+  const audio = new Audio();
+  audio.preload = "none";
+  audio.loop = loop;
+  audio.volume = volume;
+  audio.src = src;
+  return audio;
+}
+
 function bindAudioUnlock() {
-  if (audioState.unlockBound) return;
-  audioState.unlockBound = true;
-
-  const unlock = () => {
-    if (!audioState.soundEnabled) return;
-    if (document.body.classList.contains("is-call-ringing")) {
-      startComputerRing();
-    } else if (!audioState.musicStarted && dom.incomingCall?.hidden && dom.callPanel?.hidden) {
-      startBackgroundMusic();
+  const unlock = event => {
+    if (!audioState.soundEnabled || event.target.closest?.("#soundToggle, #welcomeGate, #incomingCall, #callPanel, #replayIntro")) return;
+    if (!dom.welcomeGate.hidden || !dom.callPanel.hidden) return;
+    if (!dom.incomingCall.hidden) {
+      if (audioState.ringNeedsUnlock) startComputerRing();
+      return;
     }
+    if (!audioState.musicStarted) startBackgroundMusic();
   };
-
-  ["click", "pointerdown", "keydown", "touchstart"].forEach(evt => {
-    window.addEventListener(evt, unlock, { passive: true });
+  window.addEventListener("click", unlock);
+  window.addEventListener("keydown", event => {
+    if (!event.repeat && (event.key === "Enter" || event.key === " ")) unlock(event);
   });
 }
 
-function prepareAudioMedia() {
-  audioState.ringtoneAudio = new Audio(SITE_CONFIG.callSoundFile);
-  audioState.ringtoneAudio.preload = "auto";
-  audioState.ringtoneAudio.loop = true;
-  audioState.ringtoneAudio.volume = 0.34;
-  audioState.ringtoneAudio.load();
-
-  audioState.musicAudio = new Audio(SITE_CONFIG.homeMusicFile);
-  audioState.musicAudio.preload = "auto";
-  audioState.musicAudio.loop = false;
-  audioState.musicAudio.volume = 0;
-
-  audioState.talkingAudio = new Audio(SITE_CONFIG.talkingSoundFile);
-  audioState.talkingAudio.preload = "auto";
-  audioState.talkingAudio.loop = true;
-  audioState.talkingAudio.volume = 0.10;
-
-  audioState.musicAudio.addEventListener("loadedmetadata", () => {
+function prepareMusic() {
+  if (audioState.musicAudio) return;
+  const music = createTrack(SITE_CONFIG.homeMusicFile, 0);
+  audioState.musicAudio = music;
+  music.addEventListener("loadedmetadata", () => {
     const restored = restoreMusicProgress();
-    const duration = audioState.musicAudio.duration || 0;
-    if (restored > 0 && (!duration || restored < duration - 1)) {
-      audioState.musicAudio.currentTime = restored;
-    }
-  });
-
-  audioState.musicAudio.addEventListener("timeupdate", () => {
+    if (restored && restored < music.duration - 1) music.currentTime = restored;
+  }, { once: true });
+  music.addEventListener("timeupdate", () => {
     if (audioState.musicProgressTimer) return;
     audioState.musicProgressTimer = window.setTimeout(() => {
       saveMusicProgress();
       audioState.musicProgressTimer = null;
     }, 1000);
   });
-
-  audioState.musicAudio.addEventListener("ended", () => {
+  music.addEventListener("ended", () => {
     localStorage.setItem(SITE_CONFIG.musicProgressKey, "0");
     audioState.musicStarted = false;
   });
@@ -175,7 +167,6 @@ function prepareAudioMedia() {
 
 function toggleSound(forceValue) {
   audioState.soundEnabled = typeof forceValue === "boolean" ? forceValue : !audioState.soundEnabled;
-  if (audioState.soundEnabled && !audioState.musicAudio) prepareAudioMedia();
   if (!quietStart) persistSoundPreference();
   updateSoundToggleUI();
 
@@ -194,7 +185,8 @@ function toggleSound(forceValue) {
 }
 
 function startComputerRing() {
-  if (!audioState.soundEnabled || !audioState.ringtoneAudio) return;
+  if (!audioState.soundEnabled) return;
+  audioState.ringtoneAudio ??= createTrack(SITE_CONFIG.callSoundFile, 0.34, true);
   if (!audioState.ringtoneAudio.paused) return;
   audioState.ringtoneAudio.currentTime = 0;
   audioState.ringtoneAudio.volume = 0.34;
@@ -225,7 +217,8 @@ function stopComputerRing(immediate = false) {
 }
 
 function startTalkingNoise() {
-  if (!audioState.soundEnabled || !audioState.talkingAudio) return;
+  if (!audioState.soundEnabled) return;
+  audioState.talkingAudio ??= createTrack(SITE_CONFIG.talkingSoundFile, 0.10, true);
   audioState.talkingAudio.currentTime = 0;
   audioState.talkingAudio.volume = 0.10;
   audioState.talkingAudio.play().catch(() => {});
@@ -251,28 +244,21 @@ function stopBackgroundMusic() {
   audioState.musicStarted = false;
 }
 
-function startBackgroundMusic({ fadeMs = 6500, delayMs = 0 } = {}) {
-  if (!audioState.soundEnabled || !audioState.musicAudio || audioState.musicStarted) return;
-
-  window.setTimeout(() => {
-    if (!audioState.soundEnabled || audioState.musicStarted) return;
-
-    const restored = restoreMusicProgress();
-    const duration = audioState.musicAudio.duration || 0;
-    if (restored > 0 && (!duration || restored < duration - 1)) {
-      audioState.musicAudio.currentTime = restored;
-    }
-
-    audioState.musicAudio.volume = 0.005;
-    const playPromise = audioState.musicAudio.play();
-
-    if (playPromise && typeof playPromise.then === "function") {
-      playPromise.then(() => {
-        audioState.musicStarted = true;
-        rampVolume(audioState.musicAudio, 0.18, fadeMs);
-      }).catch(() => {});
-    }
-  }, delayMs);
+function startBackgroundMusic({ fadeMs = 6500 } = {}) {
+  if (!audioState.soundEnabled || audioState.musicStarted || !dom.incomingCall.hidden ||
+      !dom.callPanel.hidden || !dom.welcomeGate.hidden || document.hidden) return;
+  prepareMusic();
+  const music = audioState.musicAudio;
+  if (!music.paused) return;
+  music.volume = 0.005;
+  music.play().then(() => {
+    if (!audioState.soundEnabled || music.paused) return;
+    audioState.musicStarted = true;
+    rampVolume(music, 0.18, fadeMs);
+  }).catch(() => {
+    // A browser that blocks playback can retry on the next direct interaction.
+    audioState.musicStarted = false;
+  });
 }
 
 function typeTourMessage(html) {
@@ -311,7 +297,7 @@ function setTouringState(isTouring) {
 }
 
 function createHotspots() {
-  dom.hotspotLayer.innerHTML = "";
+  const fragment = document.createDocumentFragment();
   artifacts.forEach((artifact, index) => {
     const exp = experienceById(artifact.experience);
     const button = document.createElement("button");
@@ -331,23 +317,28 @@ function createHotspots() {
     button.addEventListener("focus", () => setHover(artifact.experience, true));
     button.addEventListener("blur", clearHover);
     button.addEventListener("click", () => selectExperience(artifact.experience, artifact.storyId, button));
-    dom.hotspotLayer.appendChild(button);
+    hotspots.set(button, artifact);
+    linkedNodes.get(exp.id).push(button);
+    fragment.append(button);
   });
-  positionScene();
+  dom.hotspotLayer.replaceChildren(fragment);
 }
 
 function createExperienceList() {
   dom.railCount.textContent = String(experiences.length).padStart(2, "0");
-  dom.experienceList.innerHTML = "";
+  const fragment = document.createDocumentFragment();
   experiences.forEach(exp => {
     const button = document.createElement("button");
     button.className = "experience-item";
     button.type = "button";
     button.dataset.experience = exp.id;
     button.innerHTML = `
-      <span class="experience-item__badge"><img src="${exp.orgLogo}" alt="${exp.organization}" /></span>
+      <span class="experience-item__badge"><img src="${exp.orgLogo}" alt="" decoding="async" /></span>
       <span class="experience-item__meta">
-        <span class="experience-item__kicker">${exp.number} · ${exp.kicker}</span>
+        <span class="experience-item__kicker">
+          <span>${exp.number} · ${exp.indexRole}</span>
+          <span class="experience-item__types">${exp.types.join(" · ")}</span>
+        </span>
         <span class="experience-item__title">${exp.title}</span>
         <span class="experience-item__footer"><span>${exp.organization}</span><span>${exp.year}</span></span>
       </span>
@@ -357,89 +348,81 @@ function createExperienceList() {
     button.addEventListener("focus", () => setHover(exp.id));
     button.addEventListener("blur", clearHover);
     button.addEventListener("click", () => selectExperience(exp.id, "", button));
-    dom.experienceList.appendChild(button);
+    rows.set(exp.id, button);
+    linkedNodes.get(exp.id).push(button);
+    fragment.append(button);
   });
+  dom.experienceList.replaceChildren(fragment);
 }
 
+// Measure the stage once. Determine label placement from the same coordinates
+// used to position each object, without forcing a layout for every button.
 function positionScene() {
-  if (!dom.stage || !dom.sceneImage) return;
-  const rect = dom.stage.getBoundingClientRect();
-  // The Polaroid and signature sit close to the edges. Only crop the outer
-  // margins of the illustration, then center it on especially wide or tall screens.
-  const cover = Math.max(rect.width / BASE_SCENE.width, rect.height / BASE_SCENE.height);
-  const scale = Math.min(cover, rect.width / 1472, rect.height / 984);
+  const { width, height } = dom.stage.getBoundingClientRect();
+  if (!width || !height) return;
+  const cover = Math.max(width / BASE_SCENE.width, height / BASE_SCENE.height);
+  const scale = Math.min(cover, width / 1472, height / 984);
   const renderedWidth = BASE_SCENE.width * scale;
   const renderedHeight = BASE_SCENE.height * scale;
-  const offsetX = (rect.width - renderedWidth) / 2;
-  const offsetY = (rect.height - renderedHeight) / 2;
-
+  const offsetX = (width - renderedWidth) / 2;
+  const offsetY = (height - renderedHeight) / 2;
   Object.assign(dom.sceneImage.style, {
     width: `${renderedWidth}px`, height: `${renderedHeight}px`, left: `${offsetX}px`, top: `${offsetY}px`
   });
 
-  document.querySelectorAll(".hotspot").forEach(node => {
-    const artifact = artifactById(node.dataset.artifact);
+  for (const [node, artifact] of hotspots) {
     const w = Math.max(24, artifact.w * scale);
     const h = Math.max(24, artifact.h * scale);
-    Object.assign(node.style, {
-      left: `${offsetX + (artifact.x + artifact.w / 2) * scale - w / 2}px`,
-      top: `${offsetY + (artifact.y + artifact.h / 2) * scale - h / 2}px`,
-      width: `${w}px`,
-      height: `${h}px`
-    });
-  });
-
-  const camera = { x: 1095, y: 365, w: 170, h: 285 };
+    const left = offsetX + (artifact.x + artifact.w / 2) * scale - w / 2;
+    const top = offsetY + (artifact.y + artifact.h / 2) * scale - h / 2;
+    Object.assign(node.style, { left: `${left}px`, top: `${top}px`, width: `${w}px`, height: `${h}px` });
+    node.classList.toggle("label-below", top < 72);
+    node.classList.toggle("label-align-left", left < 145);
+    node.classList.toggle("label-align-right", width - left - w < 145);
+  }
   Object.assign(dom.cameraLink.style, {
-    left: `${offsetX + camera.x * scale}px`, top: `${offsetY + camera.y * scale}px`,
-    width: `${camera.w * scale}px`, height: `${camera.h * scale}px`
+    left: `${offsetX + 1095 * scale}px`, top: `${offsetY + 365 * scale}px`,
+    width: `${170 * scale}px`, height: `${285 * scale}px`
   });
-
-  requestAnimationFrame(clampHotspotLabels);
 }
 
-function clampHotspotLabels() {
-  const stageRect = dom.stage.getBoundingClientRect();
-  document.querySelectorAll(".hotspot").forEach(node => {
-    node.classList.remove("label-below", "label-align-left", "label-align-right");
-    const rect = node.getBoundingClientRect();
-    if (rect.top - stageRect.top < 72) node.classList.add("label-below");
-    if (rect.left - stageRect.left < 145) node.classList.add("label-align-left");
-    if (stageRect.right - rect.right < 145) node.classList.add("label-align-right");
+let sceneFrame = 0;
+function queueSceneUpdate() {
+  if (sceneFrame) return;
+  sceneFrame = requestAnimationFrame(() => {
+    sceneFrame = 0;
+    positionScene();
   });
+}
+
+function highlight(id, name, on) {
+  if (!id) return;
+  for (const node of linkedNodes.get(id)) node.classList.toggle(name, on);
 }
 
 function setHover(experienceId, fromScene = false) {
   if (fromScene && !selectedExperience && !stackedLayout.matches) {
-    const item = dom.experienceList.querySelector(`[data-experience="${experienceId}"]`);
-    item?.scrollIntoView({ block: "nearest" });
+    rows.get(experienceId)?.scrollIntoView({ block: "nearest" });
   }
+  if (hoverExperience === experienceId) return;
+  clearHover();
   hoverExperience = experienceId;
-  syncLinkedStates();
-}
-function clearHover() {
-  hoverExperience = null;
-  syncLinkedStates();
+  highlight(hoverExperience, "is-linked", true);
 }
 
-function syncLinkedStates() {
-  document.querySelectorAll(".experience-item").forEach(node => {
-    node.classList.toggle("is-linked", node.dataset.experience === hoverExperience);
-    node.classList.toggle("is-selected", node.dataset.experience === selectedExperience);
-  });
-  document.querySelectorAll(".hotspot").forEach(node => {
-    node.classList.toggle("is-linked", node.dataset.experience === hoverExperience);
-    node.classList.toggle("is-selected", node.dataset.experience === selectedExperience);
-  });
+function clearHover() {
+  highlight(hoverExperience, "is-linked", false);
+  hoverExperience = null;
 }
 
 function selectExperience(experienceId, storyId = "", trigger = document.activeElement) {
   const exp = experienceById(experienceId);
   if (!exp) return;
   experienceTrigger = trigger;
+  highlight(selectedExperience, "is-selected", false);
   selectedExperience = experienceId;
   dom.helper.classList.add("is-hidden");
-  syncLinkedStates();
+  highlight(selectedExperience, "is-selected", true);
   renderInspector(exp, storyId);
   dom.indexView.classList.remove("is-active");
   dom.indexView.inert = true;
@@ -466,7 +449,7 @@ function renderInspector(exp, storyId = "") {
     : `<a class="primary-cta" href="${contactFor(exp.title)}"><span>LET’S TALK ABOUT THIS PROJECT</span><span aria-hidden="true">↗</span></a>`;
   const visual = exp.cover
     ? exp.cover.map(image => `<img src="assets/stories/${exp.story}/${image.file}" alt="${image.alt}">`).join("")
-    : `<img src="${studentProject ? studentProject.image : `assets/artifacts/${exp.preview}`}" alt="${studentProject ? studentProject.imageAlt : `Scene artifact representing ${exp.title}`}" />`;
+    : `<img src="${studentProject ? (studentProject.thumbnail || studentProject.image) : `assets/artifacts/${exp.preview}`}" alt="${studentProject ? studentProject.imageAlt : `Scene artifact representing ${exp.title}`}" />`;
   dom.inspectorContent.innerHTML = `
     <div class="inspector__hero">
       ${notice}
@@ -474,7 +457,7 @@ function renderInspector(exp, storyId = "") {
       <h2 class="inspector__title">${studentProject ? studentProject.title : exp.title}</h2>
       <p class="inspector__challenge">${studentProject ? studentProject.problem : exp.challenge}</p>
       <div class="inspector__visual${exp.story ? " story-preview story-preview--" + exp.story : ""}">${visual}</div>
-      ${exp.story ? `<p class="inspector__role">${exp.kicker} · ${exp.year}</p>` : ""}
+      <p class="inspector__role">${exp.kicker} · ${exp.year}</p>
     </div>
     ${exp.access === "controlled" ? "" : `<div class="inspector__body">
       ${studentProject ? `<p class="inspector__deliverables"><strong>Student deliverables</strong>${studentProject.deliverables}</p>` : ""}
@@ -492,8 +475,8 @@ function returnToIndex() {
   dom.indexView.classList.add("is-active");
   dom.indexView.inert = false;
   dom.indexView.setAttribute("aria-hidden", "false");
+  highlight(selectedExperience, "is-selected", false);
   selectedExperience = null;
-  syncLinkedStates();
   if (experienceTrigger && document.contains(experienceTrigger)) {
     experienceTrigger.focus({ preventScroll: true });
     experienceTrigger.scrollIntoView({ block: stackedLayout.matches ? "center" : "nearest" });
@@ -511,6 +494,7 @@ function showIncomingCall(force = false) {
   setTouringState(false);
   stopBackgroundMusic();
   dom.callPanel.hidden = true;
+  prepareProfessionalHeadshot();
   dom.incomingCall.hidden = false;
   dom.body.classList.add("is-call-ringing");
   startComputerRing();
@@ -518,12 +502,15 @@ function showIncomingCall(force = false) {
 
 function beginWelcomeSequence() {
   if (!dom.welcomeGate || !dom.enterLab) return showIncomingCall(false);
+  if (dom.enterLab.disabled) return;
   dom.enterLab.disabled = true;
+  prepareProfessionalHeadshot();
   dom.welcomeGate.classList.add("is-entering");
 
   // Start the media inside the user's click gesture, but keep it silent while
   // the welcome animation completes. This preserves the audio grant in Safari.
-  if (audioState.soundEnabled && audioState.ringtoneAudio) {
+  if (audioState.soundEnabled) {
+    audioState.ringtoneAudio ??= createTrack(SITE_CONFIG.callSoundFile, 0.34, true);
     audioState.ringtoneAudio.currentTime = 0;
     audioState.ringtoneAudio.volume = 0;
     const unlockAttempt = audioState.ringtoneAudio.play();
@@ -535,6 +522,7 @@ function beginWelcomeSequence() {
   window.setTimeout(() => {
     dom.welcomeGate.hidden = true;
     showIncomingCall(false);
+    if (document.activeElement === dom.enterLab || document.activeElement === document.body) dom.answerCall.focus({ preventScroll: true });
     if (audioState.soundEnabled && audioState.ringtoneAudio && !audioState.ringtoneAudio.paused) {
       rampVolume(audioState.ringtoneAudio, 0.34, 700);
     }
@@ -611,12 +599,12 @@ function endCall() {
 
   // Let the call sound settle as the jazz fades up underneath it.
   if (audioState.allowMusicAfterCall) {
-    startBackgroundMusic({ fadeMs: 7200, delayMs: 260 });
+    startBackgroundMusic({ fadeMs: 7200 });
   }
 }
 
 function skipCall() {
-  audioState.allowMusicAfterCall = false;
+  audioState.allowMusicAfterCall = audioState.soundEnabled;
   audioState.typingToken += 1;
   stopTalkingNoise(true);
   stopComputerRing(true);
@@ -625,7 +613,7 @@ function skipCall() {
 }
 
 function prepareProfessionalHeadshot() {
-  if (!dom.callPhoto || !dom.callPhotoShell) return;
+  if (!dom.callPhoto || !dom.callPhotoShell || dom.callPhoto.hasAttribute("src")) return;
   dom.callPhoto.addEventListener("load", () => { dom.callPhotoShell.hidden = false; }, { once: true });
   dom.callPhoto.addEventListener("error", () => { dom.callPhotoShell.hidden = true; }, { once: true });
   dom.callPhoto.src = SITE_CONFIG.professionalHeadshot;
@@ -635,8 +623,6 @@ function init() {
   if (!dom.stage) return;
   createHotspots();
   createExperienceList();
-  prepareProfessionalHeadshot();
-  if (audioState.soundEnabled) prepareAudioMedia();
   bindAudioUnlock();
   updateSoundToggleUI();
   dom.cameraLink.href = SITE_CONFIG.photographyUrl;
@@ -648,8 +634,13 @@ function init() {
   dom.replayIntro.addEventListener("click", () => showIncomingCall(true));
   if (dom.enterLab) dom.enterLab.addEventListener("click", beginWelcomeSequence);
   if (dom.soundToggle) dom.soundToggle.addEventListener("click", () => toggleSound());
-  window.addEventListener("resize", positionScene);
-  window.addEventListener("beforeunload", saveMusicProgress);
+  positionScene();
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(queueSceneUpdate).observe(dom.stage);
+  } else {
+    window.addEventListener("resize", queueSceneUpdate, { passive: true });
+  }
+  window.addEventListener("pagehide", saveMusicProgress);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) saveMusicProgress();
   });
@@ -660,7 +651,7 @@ function init() {
   const requested = experienceById(location.hash.slice(1));
   const introAlreadySeen = quietStart || requested || Boolean(localStorage.getItem(SITE_CONFIG.introStorageKey));
   if (requested) {
-    const button = dom.experienceList.querySelector(`[data-experience="${requested.id}"]`);
+    const button = rows.get(requested.id);
     requestAnimationFrame(() => {
       button.scrollIntoView({ block: "center" });
       button.focus({ preventScroll: true });
@@ -669,12 +660,10 @@ function init() {
   if (!introAlreadySeen && dom.welcomeGate) dom.welcomeGate.hidden = false;
   else if (!introAlreadySeen) showIncomingCall(false);
 
-  bootSequence();
-
-  if (introAlreadySeen) {
-    window.setTimeout(() => {
-      if (audioState.soundEnabled) startBackgroundMusic({ fadeMs: 5000 });
-    }, 250);
+  // Decorative markers can wait for the illustration. The menu works immediately.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (dom.sceneImage.complete) bootSequence();
+    else dom.sceneImage.addEventListener("load", bootSequence, { once: true });
   }
 }
 

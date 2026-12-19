@@ -1,6 +1,143 @@
-/* Behaviors shared by the research shelf and the personal photo album. */
+/* Publication data and readers load only on the research page. */
 (() => {
   const portfolio = window.PORTFOLIO;
+
+  const research = [
+    {
+      "id": "R01",
+      "year": "2026",
+      "kind": "Paper + poster",
+      "status": "Feature in review",
+      "title": "Are We Building AI’s Recycling Bin? Moving Environmental Responsibility Upstream",
+      "authors": "Jackson Murray and Kathryn Seaman",
+      "venue": "ACM Interactions · IX Feature",
+      "summary": "Exploring how environmental responsibility can follow control over product design, model selection, and compute operations.",
+      "href": "assets/research/ai-recycling-bin-poster.png",
+      "pdfUrl": "",
+      "group": "papers",
+      "imageUrl": "assets/research/ai-recycling-bin-poster.png",
+      "linkLabel": "View related poster",
+      "readerLabel": "View related poster",
+      "linkNote": "Feature manuscript in review. The related 2026 Johns Hopkins DS/AI symposium poster is available here."
+    },
+    {
+      "id": "R02",
+      "year": "2026",
+      "kind": "Paper",
+      "status": "In press",
+      "title": "Exploring a Virtual Reality Representation of the Mission Control Center with an Intelligent Virtual Agent for NASA’s Space Operations",
+      "authors": "Chawin Mingsuwan, Avery Dellinger III, Salvador Ayala, Russell Thomas, Tran Nguyet Anh An, William Cromer, Ryan Ahn, Jackson Murray, and Wade Lewis",
+      "venue": "IEEE SMC-IT / SCC 2026",
+      "summary": "Virtual reality and an intelligent virtual agent as a way to explore NASA mission control, developed through a sponsored Purdue student project.",
+      "href": "assets/student-projects/nasa-mission-control-paper.pdf",
+      "pdfUrl": "assets/student-projects/nasa-mission-control-paper.pdf",
+      "linkLabel": "Read the paper",
+      "relatedLinks": [
+        {
+          "label": "View the poster",
+          "href": "assets/student-projects/nasa-mission-control-poster.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "year": "2026",
+      "kind": "Poster",
+      "status": "Presented",
+      "title": "The Hidden Cost of AI: Environmental Impacts of AI Data Centers",
+      "authors": "Jackson Murray",
+      "venue": "Johns Hopkins Sustainability Symposium",
+      "summary": "Making the environmental footprint of AI data centers visible through data and visualization.",
+      "href": "",
+      "pdfUrl": "",
+      "availabilityNote": "The Sustainability Symposium poster file has not been supplied yet."
+    },
+    {
+      "id": "R04",
+      "year": "2024",
+      "kind": "Poster",
+      "status": "Presented",
+      "title": "The Thick Skin Bias: Adaptation Intuitions and Perceived ‘Thicker Skin’ of People in Poverty",
+      "authors": "Jackson Murray and Nathan Cheek",
+      "venue": "Midwestern Psychological Association Conference",
+      "summary": "Three studies examining adaptation intuitions and beliefs about how people in poverty experience harm.",
+      "href": "assets/research/thick-skin-bias-mpa-poster.pdf",
+      "pdfUrl": "assets/research/thick-skin-bias-mpa-poster.pdf",
+      "linkLabel": "View the MPA poster",
+      "relatedLinks": [
+        {
+          "label": "Read the related paper",
+          "href": "assets/research/poverty-adaptation-paper.pdf"
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "year": "2023",
+      "kind": "Paper",
+      "status": "Published",
+      "title": "Why Do People Think Individuals in Poverty Are Less Vulnerable to Harm? Testing the Role of Intuitions about Adaptation",
+      "authors": "Nathan N. Cheek and Jackson Murray",
+      "venue": "Personality and Social Psychology Bulletin",
+      "summary": "Examining how intuitions about adaptation relate to beliefs about the vulnerability of people in poverty.",
+      "href": "assets/research/poverty-adaptation-paper.pdf",
+      "pdfUrl": "assets/research/poverty-adaptation-paper.pdf",
+      "linkLabel": "Read the paper",
+      "linkNote": "Published online in 2023 and in the 2025 journal issue. Related work was presented at SPSP in 2023.",
+      "relatedLinks": [
+        {
+          "label": "View journal record",
+          "href": "https://doi.org/10.1177/01461672231202756"
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "year": "2023",
+      "kind": "Poster",
+      "status": "1st place · Academic Unit Award",
+      "title": "Understanding How NASA Flight Controllers Achieve Resilience for the International Space Station",
+      "authors": "Jackson Murray, Paul Parsons, and Zixu Zhang",
+      "venue": "Purdue Spring Undergraduate Research Conference",
+      "summary": "Interview-based research into the ways flight controllers achieve resilience in International Space Station operations.",
+      "href": portfolio.nasaResearch.poster.href,
+      "pdfUrl": portfolio.nasaResearch.poster.href,
+      "linkLabel": "View the poster"
+    },
+    {
+      "id": "R07",
+      "year": "2022",
+      "kind": "Paper",
+      "status": "Published",
+      "title": "Adaptive Performance: A Generative Theory for HCI Design in Extraterrestrial Habitats",
+      "authors": "Paul C. Parsons, Zixu Zhang, and Jackson Murray",
+      "venue": "SpaceCHI 2.0 · ACM CHI 2022 Workshop",
+      "summary": "Exploring how adaptive performance can inform the design of interactive tools for crews working with greater autonomy in deep space.",
+      "href": portfolio.nasaResearch.publication.href,
+      "pdfUrl": portfolio.nasaResearch.publication.href,
+      "linkLabel": "Open paper"
+    },
+    {
+      "id": "R08",
+      "year": "2022",
+      "kind": "Paper",
+      "status": "Published",
+      "title": "Supporting the PROTECT Initiative",
+      "authors": "Josh Lefton, Jackson Murray, Ahmed Thabet, Sriram Baireddy, Prakash Shukla, Mridul Gupta, Reagan Becker, Julie Ertle, Tony Doan, and Aerin Yang",
+      "venue": "Purdue Journal of Service-Learning and International Engagement · 9(1), Article 10",
+      "summary": "Analyzing over-the-counter medication labels to support clearer dosing information and help reduce medication errors in children.",
+      "href": "assets/research/protect-initiative-paper.pdf",
+      "pdfUrl": "assets/research/protect-initiative-paper.pdf",
+      "linkLabel": "Read the paper",
+      "relatedLinks": [
+        {
+          "label": "View publication record",
+          "href": "https://docs.lib.purdue.edu/pjsl/vol9/iss1/10/"
+        }
+      ]
+    }
+  ];
+
   const make = (tag, className, text) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -19,7 +156,7 @@
 
   const shelf = document.getElementById("researchShelf");
   if (shelf && portfolio) {
-    const cards = portfolio.research.map((item, index) => {
+    const cards = research.map((item, index) => {
       const card = make("details", "research-entry");
       card.id = item.id;
       card.dataset.kind = item.group || (item.kind === "Paper" ? "papers" : "posters");
@@ -115,12 +252,5 @@
     // An individual entry can also be linked directly with research.html#R07.
     const selected = cards.find(card => `#${card.id}` === location.hash);
     if (selected) { selected.open = true; requestAnimationFrame(() => selected.scrollIntoView()); }
-  }
-
-  const album = document.getElementById("album");
-  if (album) {
-    const photography = document.getElementById("photography");
-    photography.href = portfolio.config.photographyUrl;
-    window.setupGallery(album, "Jackson’s photo album");
   }
 })();

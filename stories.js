@@ -1,4 +1,5 @@
-/* Public case studies. File names are relative to assets/stories/<project>/.
+/* Build only the selected story. Image dimensions reserve space before loading.
+   Public case studies. File names are relative to assets/stories/<project>/.
    A chapter with more than one figure gets a simple image switcher. A figure
    can also point to a file from the shared research or experience record. */
 (() => {
@@ -7,7 +8,7 @@
   const carrierList = experiences.find(item => item.story === "dental-websmart").cover[0];
 
   window.PROJECT_STORIES = {
-    "2048": {
+    "2048": () => ({
       context: "Everyday Futures · TANG Future World Sprint",
       title: "Welcome to 2048",
       lead: "Someone born in 2026 will be 22 in 2048. By then, they could be serving aboard a ship we’re designing today.",
@@ -26,8 +27,8 @@
             "We paired mobility with sports, entertainment and culture. Imagine putting on a pair of glasses to watch your kid’s game from the sidelines without leaving home. Would your kid say you were there? We built Drifting Together around a family facing choices like that."
           ],
           figures: [
-            { label: "In the lab", file: "workshop.webp", alt: "Participants discussing sketches and arranging references on the wall during the TANG sprint.", caption: "Inside the TANG Lab during the sprint, photographed for First Signal." },
-            { label: "Sprint framework", file: "framework.webp", alt: "Six generations from Gen X to Gen Gamma and the twelve areas of daily life the teams could pair.", caption: "First Signal lays out the six generations and the twelve starting points for building a world." }
+            { label: "In the lab", file: "workshop.webp", width: 1592, height: 1031, alt: "Participants discussing sketches and arranging references on the wall during the TANG sprint.", caption: "Inside the TANG Lab during the sprint, photographed for First Signal." },
+            { label: "Sprint framework", file: "framework.webp", width: 1780, height: 1152, alt: "Six generations from Gen X to Gen Gamma and the twelve areas of daily life the teams could pair.", caption: "First Signal lays out the six generations and the twelve starting points for building a world." }
           ]
         },
         {
@@ -38,15 +39,15 @@
             "I wanted visitors to recognize Veronica even when her portrait shrank to a dot on the map. Her pink hair and soccer jersey carry through from the introduction to her profile and the side-by-side comparisons."
           ],
           figures: [{
-            file: "sketches.webp",
+            file: "sketches.webp", width: 1190, height: 250,
             alt: "Team Surge’s early pencil sketches of Leo, Catherine, Veronica, Ken and Sophia, in that order.",
             caption: "Team Surge’s sketches in First Signal, paired with the portraits from the app.",
             portraits: [
-              { label: "Leo", file: "leo.webp", alt: "Leo, a trucking company founder, in a blue polo." },
-              { label: "Catherine", file: "catherine.webp", alt: "Catherine, a retired nurse and gardening teacher, holding flowers." },
-              { label: "Veronica", file: "veronica.webp", alt: "Veronica with pink hair, a soccer ball and her number five jersey." },
-              { label: "Ken", file: "ken.webp", alt: "Ken, a Marine and a single father, carrying his son." },
-              { label: "Sophia", file: "sophia.webp", alt: "Sophia, a paramedic in rural Wyoming, with dark hair and a green sweater." }
+              { label: "Leo", file: "leo.webp", width: 480, height: 480, alt: "Leo, a trucking company founder, in a blue polo." },
+              { label: "Catherine", file: "catherine.webp", width: 480, height: 480, alt: "Catherine, a retired nurse and gardening teacher, holding flowers." },
+              { label: "Veronica", file: "veronica.webp", width: 480, height: 480, alt: "Veronica with pink hair, a soccer ball and her number five jersey." },
+              { label: "Ken", file: "ken.webp", width: 480, height: 480, alt: "Ken, a Marine and a single father, carrying his son." },
+              { label: "Sophia", file: "sophia.webp", width: 480, height: 480, alt: "Sophia, a paramedic in rural Wyoming, with dark hair and a green sweater." }
             ]
           }]
         },
@@ -61,21 +62,21 @@
           action: "Try the interactive app",
           figures: [
             {
-              label: "World map", file: "garden.webp",
+              label: "World map", file: "garden.webp", width: 1500, height: 945,
               alt: "The desktop map highlights the connection between Veronica and Catherine, with their online class explained on the right.",
-              companion: { file: "garden-kiosk.webp", alt: "The portrait kiosk keeps Veronica and Catherine above the details of their gardening class." },
+              companion: { file: "garden-kiosk.webp", width: 1080, height: 1920, alt: "The portrait kiosk keeps Veronica and Catherine above the details of their gardening class." },
               caption: "Selecting the gardening class brings its two participants forward on the map."
             },
             {
-              label: "Compare people", file: "compare.webp",
+              label: "Compare people", file: "compare.webp", width: 1500, height: 945,
               alt: "A side-by-side view of Veronica and Catherine comparing income, education, home, care and community.",
-              companion: { file: "compare-kiosk.webp", alt: "Veronica and Catherine’s side-by-side comparison on the portrait kiosk." },
+              companion: { file: "compare-kiosk.webp", width: 1080, height: 1920, alt: "Veronica and Catherine’s side-by-side comparison on the portrait kiosk." },
               caption: "Compare how Veronica’s family tracks her health with the technology Catherine uses to live independently."
             },
             {
-              label: "Your day", file: "your-day.webp",
+              label: "Your day", file: "your-day.webp", width: 1500, height: 945,
               alt: "The first choice in Create Your Day asks where the visitor would like to wake up and shows six spaces for their answers.",
-              companion: { file: "your-day-kiosk.webp", alt: "On the kiosk, the first question sits above the six choices that will make up a visitor’s day." },
+              companion: { file: "your-day-kiosk.webp", width: 1080, height: 1920, alt: "On the kiosk, the first question sits above the six choices that will make up a visitor’s day." },
               caption: "The visitor’s day takes shape one choice at a time. Each answer leads back to a person or an idea on the map."
             }
           ]
@@ -88,12 +89,12 @@
             "That’s the kind of detail a facilitator can bring into the next Navy workshop. If a sailor grew up in a world where privacy cost extra, what would they expect the Navy to record about them on duty? What about off duty?"
           ],
           figures: [
-            { file: "afternoon.webp", alt: "An illustrated magazine article showing guests reading and sitting by the water away from recording devices.", caption: "“The New Status Symbol: An Unrecorded Afternoon” from New DAi 2048, pages 40–41." }
+            { file: "afternoon.webp", width: 1800, height: 1174, alt: "An illustrated magazine article showing guests reading and sitting by the water away from recording devices.", caption: "“The New Status Symbol: An Unrecorded Afternoon” from New DAi 2048, pages 40–41." }
           ],
           publications: [
-            { title: "Future World Sprint Primer", file: "primer.webp", document: "future-world-sprint-primer", detail: "The original brief", size: "789 KB" },
-            { title: "First Signal", file: "first-signal.webp", document: "first-signal", detail: "A first look at all three worlds", size: "1.9 MB" },
-            { title: "New DAi 2048", file: "new-dai.webp", document: "new-dai-2048-magazine", detail: "Team Wake’s magazine", size: "70.6 MB" }
+            { title: "Future World Sprint Primer", file: "primer.webp", width: 380, height: 492, document: "future-world-sprint-primer", detail: "The original brief", size: "789 KB" },
+            { title: "First Signal", file: "first-signal.webp", width: 380, height: 492, document: "first-signal", detail: "A first look at all three worlds", size: "1.9 MB" },
+            { title: "New DAi 2048", file: "new-dai.webp", width: 380, height: 489, document: "new-dai-2048-magazine", detail: "Team Wake’s magazine", size: "70.6 MB" }
           ]
         }
       ],
@@ -106,14 +107,13 @@
           "I keep coming back to that parent on the sidelines. When does it still matter to make the trip? We’ll publish the finished novel on the Welcome to 2048 site."
         ],
         figures: [
-          { file: "drift.webp", alt: "The Team Drift spread from First Signal shows family sketches, workshop notes and ideas about transportation and telepresence.", caption: "Team Drift’s original sketches and workshop notes in First Signal, where we introduced the family." }
+          { file: "drift.webp", width: 1776, height: 1150, alt: "The Team Drift spread from First Signal shows family sketches, workshop notes and ideas about transportation and telepresence.", caption: "Team Drift’s original sketches and workshop notes in First Signal, where we introduced the family." }
         ]
       },
-      credit: "I led Team Drift during the sprint and am leading its graphic novel. I also led graphic development and designed and built the app for Team Surge. Team Wake developed the world behind New DAi 2048. The sprint photographs, sketches and publications come from the TANG Future World Sprint.",
-      next: "E07"
-    },
+      credit: "I led Team Drift during the sprint and am leading its graphic novel. I also led graphic development and designed and built the app for Team Surge. Team Wake developed the world behind New DAi 2048. The sprint photographs, sketches and publications come from the TANG Future World Sprint."
+    }),
 
-    zebra: {
+    zebra: () => ({
       context: "Zebra Technologies · Purdue UX Experience Studio",
       title: "Is there an EKG machine I can use?",
       lead: "Some nurses held on to equipment between patients. When you’ve spent part of a shift hunting for a machine, it’s hard to give it up. Then the next nurse is the one searching.",
@@ -132,8 +132,8 @@
             "I mapped emergency equipment first. A machine could be right down the hall and still be in use, getting cleaned, due for calibration or waiting on a repair."
           ],
           figures: [
-            { label: "Fieldwork", file: "co-design.webp", alt: "My remote interview with an ER nurse practitioner and a nursing student sketching at a table.", caption: "On the left, my interview with an ER nurse practitioner. On the right, a nursing student working through a possible solution." },
-            { label: "Equipment inventory", file: "emergency-equipment.webp", alt: "An emergency cart and a map of equipment, users, frustrations and use cases.", caption: "I cataloged the tools a team might need in an emergency, who uses them and what gets in the way." }
+            { label: "Fieldwork", file: "co-design.webp", width: 994, height: 524, alt: "My remote interview with an ER nurse practitioner and a nursing student sketching at a table.", caption: "On the left, my interview with an ER nurse practitioner. On the right, a nursing student working through a possible solution." },
+            { label: "Equipment inventory", file: "emergency-equipment.webp", width: 1098, height: 510, alt: "An emergency cart and a map of equipment, users, frustrations and use cases.", caption: "I cataloged the tools a team might need in an emergency, who uses them and what gets in the way." }
           ]
         },
         {
@@ -144,7 +144,7 @@
             "I mapped more than 14 steps across four stages, from identifying a patient’s need to finding equipment, treating the patient and returning the device. The last step for one nurse determined what the next nurse could find. That’s why reporting a broken machine belonged in the same experience as searching for one."
           ],
           figures: [
-            { file: "journey.webp", alt: "Four stages of a nurse’s equipment search with decisions, unsuccessful searches and the path back to circulation.", caption: "My journey map follows a nurse through a shift. The branches in the middle show the different paths a search could take." }
+            { file: "journey.webp", width: 1986, height: 870, alt: "Four stages of a nurse’s equipment search with decisions, unsuccessful searches and the path back to circulation.", caption: "My journey map follows a nurse through a shift. The branches in the middle show the different paths a search could take." }
           ]
         },
         {
@@ -155,8 +155,8 @@
             "Nurses could search by category, see the machine on a floor map and message the nurse associated with it. Reporting damage still meant extra work. Scanning the barcode let a nurse identify the machine without typing in its details."
           ],
           figures: [
-            { label: "Floor sketch", file: "sketch.webp", alt: "My handwritten EKG search shows available machines on floors one and two and none on three or four.", caption: "My first pass at answering the question a nurse had before setting off down the hall." },
-            { label: "Equipment search", file: "search.webp", alt: "A handheld screen showing equipment categories including EKGs, IV pumps and wheelchairs.", caption: "The prototype grouped equipment into familiar categories so nurses could start a search without typing." }
+            { label: "Floor sketch", file: "sketch.webp", width: 560, height: 490, alt: "My handwritten EKG search shows available machines on floors one and two and none on three or four.", caption: "My first pass at answering the question a nurse had before setting off down the hall." },
+            { label: "Equipment search", file: "search.webp", width: 358, height: 686, alt: "A handheld screen showing equipment categories including EKGs, IV pumps and wheelchairs.", caption: "The prototype grouped equipment into familiar categories so nurses could start a search without typing." }
           ]
         }
       ],
@@ -168,11 +168,10 @@
           "As a lead, I had to learn when to stop polishing. A rough sketch that the team could question together was often the most useful thing I could bring to a meeting."
         ]
       },
-      credit: "I worked with Brooke Miller, Caroline Risewick, Kelley McTyer, Olivia Le, Sophie Regele, Thomas Weese and Ruoshui Zhang in Purdue’s UX Experience Studio.",
-      next: "E11"
-    },
+      credit: "I worked with Brooke Miller, Caroline Risewick, Kelley McTyer, Olivia Le, Sophie Regele, Thomas Weese and Ruoshui Zhang in Purdue’s UX Experience Studio."
+    }),
 
-    conga: {
+    conga: () => ({
       context: "Conga · Product design internship",
       title: "A deadline in the subject line",
       lead: "The change I wanted to test most was only eight characters long. “Due 7/31” put the deadline where someone scanning a crowded inbox on their phone could actually see it.",
@@ -192,7 +191,7 @@
             "With the product owner, I narrowed the people involved to four roles. I built personas for a sales rep, a signer, a legal operations specialist and a Salesforce administrator."
           ],
           figures: [
-            { file: "flow.webp", alt: "The complete Conga Sign task flow across six stages, with branches for decisions, screens and actions.", caption: "I used diamonds for decisions, squares for screens and circles for actions. A single transaction took 22 steps to map." }
+            { file: "flow.webp", width: 1642, height: 292, alt: "The complete Conga Sign task flow across six stages, with branches for decisions, screens and actions.", caption: "I used diamonds for decisions, squares for screens and circles for actions. A single transaction took 22 steps to map." }
           ]
         },
         {
@@ -203,9 +202,9 @@
             "I annotated the desktop and mobile screens, then compared four competing products. Looking at the order of steps across products made me curious about what the signer saw first."
           ],
           figures: [
-            { label: "Original form", file: "create.webp", alt: "Desktop form to create a transaction with document and recipient controls above optional details.", caption: "On this screen, everything below the document and recipient could wait." },
-            { label: "Personas", file: "personas.webp", alt: "Salesforce administrator profile with core needs, frustrations and work habits beside the other three personas.", caption: "I checked the role descriptions against conversations with people at Conga. Each persona gave me a different reason to question a screen." },
-            { label: "Competitors", file: "compare.webp", alt: "DocuSign, SignNow and Conga Sign mobile dashboards side by side.", caption: "A sample from my comparison. I looked at which action each dashboard made easiest to find." }
+            { label: "Original form", file: "create.webp", width: 1088, height: 704, alt: "Desktop form to create a transaction with document and recipient controls above optional details.", caption: "On this screen, everything below the document and recipient could wait." },
+            { label: "Personas", file: "personas.webp", width: 1617, height: 606, alt: "Salesforce administrator profile with core needs, frustrations and work habits beside the other three personas.", caption: "I checked the role descriptions against conversations with people at Conga. Each persona gave me a different reason to question a screen." },
+            { label: "Competitors", file: "compare.webp", width: 1120, height: 718, alt: "DocuSign, SignNow and Conga Sign mobile dashboards side by side.", caption: "A sample from my comparison. I looked at which action each dashboard made easiest to find." }
           ]
         },
         {
@@ -216,7 +215,7 @@
             "I sketched the signing sequence on a whiteboard and redesigned the request in Figma. My internship ended before usability testing. I’d give someone an inbox full of requests and ask them to find the one due today."
           ],
           figures: [
-            { file: "whiteboard.webp", alt: "Photographs of whiteboard sketches exploring screens and actions for signing on a phone.", caption: "Working through the mobile sequence on a whiteboard helped me decide where the deadline belonged." }
+            { file: "whiteboard.webp", width: 1074, height: 606, alt: "Photographs of whiteboard sketches exploring screens and actions for signing on a phone.", caption: "Working through the mobile sequence on a whiteboard helped me decide where the deadline belonged." }
           ]
         }
       ],
@@ -228,20 +227,19 @@
           "I also compared our Figma library with Storybook, where developers could see the components in code. I documented which variants were missing or out of date so the team could tell what was ready to use."
         ],
         figures: [
-          { label: "Inventory", file: "inventory.webp", alt: "Figma component variants compared with the corresponding examples in Storybook.", caption: "One comparison from my inventory. The rows made it easy to spot which variants existed in only one tool." },
-          { label: "Icon library", file: "icons.webp", alt: "Icon families in Figma organized by size and style.", caption: "A selection of the 1,200+ icons I created for the design system." }
+          { label: "Inventory", file: "inventory.webp", width: 1112, height: 377, alt: "Figma component variants compared with the corresponding examples in Storybook.", caption: "One comparison from my inventory. The rows made it easy to spot which variants existed in only one tool." },
+          { label: "Icon library", file: "icons.webp", width: 1096, height: 632, alt: "Icon families in Figma organized by size and style.", caption: "A selection of the 1,200+ icons I created for the design system." }
         ]
       },
-      credit: "Vincent Plummer was my UX mentor. Amy Reams was the Conga Sign product owner.",
-      next: "E12"
-    },
+      credit: "Vincent Plummer was my UX mentor. Amy Reams was the Conga Sign product owner."
+    }),
 
-    "dental-websmart": {
+    "dental-websmart": () => ({
       context: "Dental WebSmart · Purdue UX Experience Studio",
       title: "Getting paid while the office is closed",
       lead: "“Paid whether you’re in the office or not.” That’s how one practice manager described the appeal of electronic funds transfer. Getting the first payment meant figuring out a different application for every insurer.",
       challenge: "How could a dental office set up electronic payments for the first time and keep track of unfinished applications across insurance websites?",
-      cover: [{ file: "welcome.webp", alt: "Welcome page listing a W-9, a voided check or bank letter and proof of identity before enrollment." }],
+      cover: [{ file: "welcome.webp", width: 832, height: 620, alt: "Welcome page listing a W-9, a voided check or bank letter and proof of identity before enrollment." }],
       caption: "We moved the paperwork checklist to the very beginning, before a manager could get halfway through a form.",
       role: "UX designer",
       team: "9 Purdue designers",
@@ -256,8 +254,8 @@
             "We mapped the existing portal and annotated its screens in Miro. The dashboard gave space to charts and invoices, while the details a manager needed for one insurer were split across the Carriers and Applications tabs."
           ],
           figures: [
-            { label: "Content audit", file: "audit.webp", alt: "The old dashboard annotated with notes about who needed the graphs, invoices and provider data.", caption: "Our audit separated the information the sponsor used to run the service from the information a practice needed to enroll." },
-            { label: "Site map", file: "site-map.webp", alt: "Map of the original portal showing links among carriers, applications, providers and account information.", caption: "Following the links showed us how often someone would have to switch pages to finish one task." }
+            { label: "Content audit", file: "audit.webp", width: 911, height: 586, alt: "The old dashboard annotated with notes about who needed the graphs, invoices and provider data.", caption: "Our audit separated the information the sponsor used to run the service from the information a practice needed to enroll." },
+            { label: "Site map", file: "site-map.webp", width: 1144, height: 501, alt: "Map of the original portal showing links among carriers, applications, providers and account information.", caption: "Following the links showed us how often someone would have to switch pages to finish one task." }
           ]
         },
         {
@@ -268,8 +266,8 @@
             "Elsa could enter the practice information once and upload the documents. When an insurer required its own website, a pullout panel kept the practice details ready to copy and the files ready to download."
           ],
           figures: [
-            { label: "Upload", file: "upload.webp", alt: "Annotated upload screen showing how to add, review and remove documents.", caption: "We designed one place to gather the paperwork several insurers might request." },
-            { label: "Quick access", file: "quick-access.webp", alt: "Slide-out panel with copy buttons for practice information and links to saved documents.", caption: "The panel kept frequently requested details close by while Elsa worked through an outside application." }
+            { label: "Upload", file: "upload.webp", width: 1106, height: 1088, alt: "Annotated upload screen showing how to add, review and remove documents.", caption: "We designed one place to gather the paperwork several insurers might request." },
+            { label: "Quick access", file: "quick-access.webp", width: 909, height: 1016, alt: "Slide-out panel with copy buttons for practice information and links to saved documents.", caption: "The panel kept frequently requested details close by while Elsa worked through an outside application." }
           ]
         },
         {
@@ -281,9 +279,9 @@
           ],
           figures: [
             { label: "Redesign", ...carrierList, caption: "A manager could check the status of every carrier before picking up an application again." },
-            { label: "Original", file: "previous-carriers.webp", alt: "The earlier carrier table with filters and small action icons.", caption: "The original list left application progress on a separate page." },
-            { label: "Details", file: "carrier-detail.webp", alt: "Combined page for carrier contacts, notes, documents and enrollment progress.", caption: "We put the carrier’s phone number, the application and the manager’s notes in one place." },
-            { label: "Testing", file: "usability.webp", alt: "Upload task and the change from three gray circles to the text Not Started.", caption: "An example of a test task and the status label we revised after testing." }
+            { label: "Original", file: "previous-carriers.webp", width: 1084, height: 826, alt: "The earlier carrier table with filters and small action icons.", caption: "The original list left application progress on a separate page." },
+            { label: "Details", file: "carrier-detail.webp", width: 912, height: 808, alt: "Combined page for carrier contacts, notes, documents and enrollment progress.", caption: "We put the carrier’s phone number, the application and the manager’s notes in one place." },
+            { label: "Testing", file: "usability.webp", width: 770, height: 624, alt: "Upload task and the change from three gray circles to the text Not Started.", caption: "An example of a test task and the status label we revised after testing." }
           ]
         }
       ],
@@ -295,11 +293,10 @@
           "This was my first industry project. We’d assumed one manager meant one practice. During testing someone asked about managing several offices from a single account. That question would change everything from the first sign-in to which bank documents appear in the panel."
         ]
       },
-      credit: "I worked with Richie Arkanoff, Evan Burr, Janna Johns, Robert Porter, Aidan Sabatino, Alex Schrankel, Qimei Fu and Ryoma Okano. Chris Haines was our project sponsor.",
-      next: "E03"
-    },
+      credit: "I worked with Richie Arkanoff, Evan Burr, Janna Johns, Robert Porter, Aidan Sabatino, Alex Schrankel, Qimei Fu and Ryoma Okano. Chris Haines was our project sponsor."
+    }),
 
-    nasa: {
+    nasa: () => ({
       context: "NASA-funded research · Purdue RETH Institute",
       title: "When Mission Control can’t answer right away",
       lead: "One participant recalled seeing about twenty red and yellow lights during an ammonia alarm on the International Space Station. The team on the ground was already looking into it. But was the alarm real?",
@@ -319,7 +316,7 @@
             "I started by shadowing the lead interviewer and asking follow-up questions. Across the study, our team interviewed 23 experts and collected more than 45 hours of material."
           ],
           figures: [
-            { file: "interview.webp", alt: "A remote interview from the study with the other participants blurred.", caption: "Talking with an astronaut about their experience on the space station." }
+            { file: "interview.webp", width: 714, height: 561, alt: "A remote interview from the study with the other participants blurred.", caption: "Talking with an astronaut about their experience on the space station." }
           ]
         },
         {
@@ -331,7 +328,7 @@
             "I coded the same passage for monitoring, anticipation and managing attention. All three were happening before an alarm sounded. That gave us a reason to design for the quiet part of a shift, too."
           ],
           figures: [
-            { file: "coding.webp", alt: "A highlighted interview excerpt connected to codes for anticipating, monitoring, communication and managing attention.", caption: "One example from my transcript analysis. We compared coded moments across interviews to find patterns in how teams stayed aware." }
+            { file: "coding.webp", width: 1639, height: 532, alt: "A highlighted interview excerpt connected to codes for anticipating, monitoring, communication and managing attention.", caption: "One example from my transcript analysis. We compared coded moments across interviews to find patterns in how teams stayed aware." }
           ]
         }
       ],
@@ -343,19 +340,18 @@
           "Our SpaceCHI paper explores how to use those adaptations to generate design ideas. I later presented the interview findings at Purdue, where our poster received a first-place Academic Unit Award."
         ],
         figures: [
-          { label: "Research poster", file: "resilience.jpg", alt: "Purdue research poster on how NASA flight controllers build resilience in ISS operations.", caption: "The 2023 poster brings together the experiences of people on the ground and in orbit." },
-          { label: "Workshop paper", src: nasaResearch.paperPreview, alt: "First page of the paper on adaptive performance in extraterrestrial habitats.", caption: "Our SpaceCHI 2022 workshop paper outlines how real adjustments and workarounds can inform future interfaces." }
+          { label: "Research poster", file: "resilience.jpg", width: 1314, height: 1700, alt: "Purdue research poster on how NASA flight controllers build resilience in ISS operations.", caption: "The 2023 poster brings together the experiences of people on the ground and in orbit." },
+          { label: "Workshop paper", src: nasaResearch.paperPreview, width: 850, height: 1100, alt: "First page of the paper on adaptive performance in extraterrestrial habitats.", caption: "Our SpaceCHI 2022 workshop paper outlines how real adjustments and workarounds can inform future interfaces." }
         ]
       },
       resources: [
         { href: poster.href, label: "ISS resilience poster", info: "2023" },
         { href: publication.href, label: "SpaceCHI workshop paper", info: "2022" }
       ],
-      credit: "I worked with Paul Parsons and Zixu Zhang at Purdue University. NASA supported our work through Purdue’s RETH Institute.",
-      next: "E09"
-    },
+      credit: "I worked with Paul Parsons and Zixu Zhang at Purdue University. NASA supported our work through Purdue’s RETH Institute."
+    }),
 
-    tesla: {
+    tesla: () => ({
       context: "Purdue UX capstone · Tesla Model Y",
       title: "What will the car do next?",
       lead: "Your navigation says to turn right. The intersection gets closer, but the car keeps going straight. At what point would you realize it was going to miss the turn?",
@@ -374,7 +370,7 @@
             "I reviewed research, spoke with two industry experts and compared six automated systems, from Ford’s BlueCruise to a Boeing 737 autopilot. I narrowed my sketches to three ideas to put in front of drivers."
           ],
           figures: [
-            { file: "first-sketch.webp", alt: "Pencil sketch of the road, steering wheel and a car ahead.", caption: "My early sketch of the driver’s view. I wanted to show what would happen a few seconds farther down the road." }
+            { file: "first-sketch.webp", width: 1006, height: 1526, alt: "Pencil sketch of the road, steering wheel and a car ahead.", caption: "My early sketch of the driver’s view. I wanted to show what would happen a few seconds farther down the road." }
           ]
         },
         {
@@ -385,9 +381,9 @@
             "After a think-aloud pilot, I revised the scenarios and survey. Seventeen Tesla drivers with automation experience rated their current experience and each concept."
           ],
           figures: [
-            { label: "Path", file: "path.webp", alt: "Concept card showing a blue path bending around a person changing a tire beside a stopped vehicle.", caption: "The head-up display showed the intended path in the driver’s line of sight." },
-            { label: "Zones", file: "zones.webp", alt: "Concept map with roads approved for automation shown in blue.", caption: "Activation zones would limit automation to specific roads." },
-            { label: "Lights", file: "lights.webp", alt: "Front and rear drawings of a vehicle with blue signal lights.", caption: "An exterior signal would tell nearby drivers and pedestrians when automation was active." }
+            { label: "Path", file: "path.webp", width: 1247, height: 1342, alt: "Concept card showing a blue path bending around a person changing a tire beside a stopped vehicle.", caption: "The head-up display showed the intended path in the driver’s line of sight." },
+            { label: "Zones", file: "zones.webp", width: 1247, height: 1342, alt: "Concept map with roads approved for automation shown in blue.", caption: "Activation zones would limit automation to specific roads." },
+            { label: "Lights", file: "lights.webp", width: 1247, height: 1342, alt: "Front and rear drawings of a vehicle with blue signal lights.", caption: "An exterior signal would tell nearby drivers and pedestrians when automation was active." }
           ]
         },
         {
@@ -418,14 +414,13 @@
           "Longer term, I recommended exploring a shared signal for automation. A pedestrian crossing the street shouldn’t have to recognize the make of a car to understand what its lights mean."
         ],
         figures: [
-          { file: "recommendation.webp", alt: "Final recommendation showing a projected blue curve on the road and the reasoning behind the design.", caption: "My near-term recommendation for the Model Y, drawn from the three concepts drivers reviewed." }
+          { file: "recommendation.webp", width: 2048, height: 1360, alt: "Final recommendation showing a projected blue curve on the road and the reasoning behind the design.", caption: "My near-term recommendation for the Model Y, drawn from the three concepts drivers reviewed." }
         ]
       },
       resources: [
         { file: "presentation.pdf", label: "Capstone slides", info: "43 pages" },
         { file: "design-documentation.pdf", label: "Design documentation", info: "44 pages" }
-      ],
-      next: "E10"
-    }
+      ]
+    })
   };
 })();

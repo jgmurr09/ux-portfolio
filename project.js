@@ -27,16 +27,21 @@
   }
   // Show the original public materials only after the shared disclosure check.
   if (exp.story && window.PROJECT_STORIES[exp.story]) {
-    const story = window.PROJECT_STORIES[exp.story];
+    const story = window.PROJECT_STORIES[exp.story]();
     const folder = `assets/stories/${exp.story}/`;
-    const next = experiences.find(item => item.id === story.next);
+    const studies = experiences.filter(item => item.access === "public" && item.story);
+    const next = studies[(studies.indexOf(exp) + 1) % studies.length];
     const back = document.querySelector(".project-back");
     back.href = `index.html#${exp.id}`;
     const prose = paragraphs => paragraphs.map(text => `<p>${escape(text)}</p>`).join("");
+    const size = item => item.width && item.height ? `width="${item.width}" height="${item.height}"` : "";
+    // Only the cover is urgent. Load later artwork as its chapter approaches.
+    // Photo links always point to the full original, including inactive tabs.
+    const canObserve = "IntersectionObserver" in window;
     const media = (item, lazy = true) => {
       const src = escape(item.src || folder + item.file);
       return `<a href="${src}" data-photo data-caption="${escape(item.caption || item.alt)}" aria-label="Enlarge image. ${escape(item.alt)}">
-        <img src="${src}" alt="${escape(item.alt)}" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'}>
+        <img ${lazy && canObserve ? "data-src" : "src"}="${src}" ${size(item)} alt="${escape(item.alt)}" decoding="async" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'}>
       </a>`;
     };
 
@@ -61,7 +66,7 @@
         ${items.map(item => {
           const href = new URL("assets/event/" + item.document + ".pdf", exp.projectUrl);
           return `<a href="${escape(href)}" target="_blank" rel="noopener noreferrer">
-            <img loading="lazy" src="${escape(folder + item.file)}" alt="">
+            <img loading="lazy" decoding="async" ${size(item)} src="${escape(folder + item.file)}" alt="">
             <span><strong>${escape(item.title)} <span aria-hidden="true">↗</span></strong>
             ${escape(item.detail)}<small>PDF · ${escape(item.size)}</small></span>
           </a>`;
@@ -159,6 +164,19 @@
         </footer>
       </article>`;
 
+    if (canObserve) {
+      const images = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const img = entry.target;
+          images.unobserve(img);
+          img.src = img.dataset.src;
+          delete img.dataset.src;
+        }
+      }, { rootMargin: "420px 0px" });
+      root.querySelectorAll("img[data-src]").forEach(img => images.observe(img));
+    }
+
     root.querySelectorAll('[role="tablist"]').forEach(list => {
       const tabs = [...list.querySelectorAll('[role="tab"]')];
       const select = target => {
@@ -205,7 +223,7 @@
         ${studentProjects.map(project => `
           <article class="student-project" id="${escape(project.id)}" aria-labelledby="${escape(project.id)}-title">
             <figure class="student-figure">
-              <a class="student-visual ${escape(project.frameClass)}" href="${escape(project.image)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escape(project.imageAlt)}"><img src="${escape(project.image)}" alt="${escape(project.imageAlt)}" loading="lazy"></a>
+              <a class="student-visual ${escape(project.frameClass)}" href="${escape(project.image)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escape(project.imageAlt)}"><img decoding="async" src="${escape(project.thumbnail || project.image)}" alt="${escape(project.imageAlt)}" loading="lazy"></a>
             </figure>
             <div class="student-project-copy">
               <p class="section-label">${escape(project.category)} <span> / ${escape(project.year)}</span></p>
@@ -215,7 +233,7 @@
               ${project.id === "autonomous-transit" ? '<a class="text-link student-related" href="project.html?id=E09">My earlier Tesla Model Y capstone →</a>' : ""}
               <details class="student-resources"><summary>Artifacts and credits</summary>
                 <div class="student-resource-links">${linksFor(project.links)}</div>
-                ${(project.gallery || []).map(item => `<figure class="student-gallery"><a href="${escape(item.image)}" target="_blank" rel="noopener noreferrer"><img src="${escape(item.image)}" alt="${escape(item.alt)}" loading="lazy"></a><figcaption>${escape(item.caption)}</figcaption></figure>`).join("")}
+                ${(project.gallery || []).map(item => `<figure class="student-gallery"><a href="${escape(item.image)}" target="_blank" rel="noopener noreferrer"><img decoding="async" src="${escape(item.thumbnail || item.image)}" alt="${escape(item.alt)}" loading="lazy"></a><figcaption>${escape(item.caption)}</figcaption></figure>`).join("")}
                 <p class="student-team-credit">${escape(project.credit)}</p>
               </details>
             </div>

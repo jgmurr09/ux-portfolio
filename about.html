@@ -7,15 +7,16 @@
   <title>About Me — Jackson Murray</title>
   <link rel="icon" type="image/png" href="assets/favicon-eureka-v7.png?v=7">
   <link rel="apple-touch-icon" href="assets/favicon-eureka-v7.png?v=7">
-  <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="portfolio.css?v=8">
-  <link rel="stylesheet" href="stories.css?v=8">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-lab.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="portfolio.css?v=11">
+  <link rel="stylesheet" href="stories.css?v=11">
 </head>
 <body class="content-page editorial-page about-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
-    <a class="identity" href="index.html"><span class="identity__portrait"><img src="assets/logo.png" alt=""></span><span class="identity__copy"><strong>JACKSON MURRAY</strong><small>HUMAN-CENTERED DESIGN STRATEGIST</small></span></a>
+    <a class="identity" href="index.html"><span class="identity__portrait"><img src="assets/previews/portrait.webp" width="144" height="157" alt=""></span><span class="identity__copy"><strong>JACKSON MURRAY</strong><small>HUMAN-CENTERED DESIGN STRATEGIST</small></span></a>
     <nav class="primary-nav" aria-label="Primary navigation"><a href="index.html">PORTFOLIO</a><a href="research.html">RESEARCH</a><a href="about.html" class="active" aria-current="page">ABOUT ME</a><a href="resume.html">RESUME</a></nav>
     <a class="topbar-contact" href="mailto:jackson.murray@jhuapl.edu">LET’S TALK <span aria-hidden="true">↗</span></a>
   </header>
@@ -32,7 +33,7 @@
         </div>
       </div>
       <figure class="bio-portrait">
-        <img src="assets/professional-headshot.jpg" width="1616" height="1077" alt="Jackson Murray in a blue checked shirt.">
+        <img src="assets/previews/headshot.webp" width="1200" height="800" alt="Jackson Murray in a blue checked shirt.">
       </figure>
     </section>
     <section class="album" id="album" aria-labelledby="albumTitle">
@@ -43,19 +44,19 @@
       <div class="album-pictures">
         <figure>
           <a href="assets/about/chess.webp" data-photo aria-label="Open my childhood chess photo">
-            <img src="assets/about/chess.webp" width="618" height="462" alt="A young Jackson reaching across a chessboard.">
+            <img loading="lazy" decoding="async" src="assets/about/chess.webp" width="618" height="462" alt="A young Jackson reaching across a chessboard.">
           </a>
           <figcaption>I started playing chess when I was four and went on to win five Kentucky state titles. I’m still up for a game.</figcaption>
         </figure>
         <figure>
           <a href="assets/about/field-museum.webp" data-photo aria-label="Open the Field Museum photo">
-            <img src="assets/about/field-museum.webp" width="524" height="524" alt="Jackson with his grandmother at the Field Museum.">
+            <img loading="lazy" decoding="async" src="assets/about/field-museum.webp" width="524" height="524" alt="Jackson with his grandmother at the Field Museum.">
           </a>
           <figcaption>My grandmother and me after a middle school concert at the Field Museum. I picked up the clarinet in fourth grade. By high school, I was taking it to Europe.</figcaption>
         </figure>
         <figure>
           <a href="assets/about/bird.webp" data-photo aria-label="Open my photograph of a bird in flight">
-            <img src="assets/about/bird.webp" width="1072" height="710" alt="A bird in flight, silhouetted against a white sky.">
+            <img loading="lazy" decoding="async" src="assets/about/bird.webp" width="1072" height="710" alt="A bird in flight, silhouetted against a white sky.">
           </a>
           <figcaption>I’ve never been very good at sitting still. Give me a camera and a bird to watch and I can make an exception.</figcaption>
         </figure>
@@ -74,8 +75,7 @@
       </div>
     </section>
   </main>
-  <script src="portfolio-data.js?v=8"></script>
-  <script src="gallery.js?v=8"></script>
-  <script src="content.js?v=8"></script>
+  <script src="gallery.js?v=9"></script>
+  <script>window.setupGallery(document.getElementById("album"), "Jackson’s photo album");</script>
 </body>
 </html>

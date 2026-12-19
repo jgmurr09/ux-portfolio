@@ -42,6 +42,7 @@
 .story-paper { display: flex; align-items: center; justify-content: center; gap: 4%; padding: 3%; background: #fff; }
 [data-photo] { cursor: zoom-in; text-decoration: none; }
 .story-paper a { display: block; flex: 1 1 0; min-width: 0; }
+.story-paper img[data-src], .story-portraits img[data-src] { visibility: hidden; }
 .story-paper img { display: block; width: 100%; height: auto; max-height: 436px; object-fit: contain; }
 .story-chapter--wide img { max-height: none; }
 .story-chapter--wide .story-paper { padding: 2%; }

@@ -5,13 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="description" content="Jackson Murray is a design strategist at Johns Hopkins Applied Physics Laboratory. He turns research into workflows, interfaces, and prototypes for complex environments where human performance matters." />
   <title>Jackson's Portfolio</title>
-<link rel="preload" href="assets/audio/iphone-call.mp3" as="audio" type="audio/mpeg" />
-    <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon-eureka-v7.png?v=7" />
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon-eureka-v7.png?v=7" />
   <link rel="shortcut icon" type="image/png" href="assets/favicon-eureka-v7.png?v=7" />
   <link rel="apple-touch-icon" href="assets/favicon-eureka-v7.png?v=7" />
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="portfolio.css" />
+  <link rel="stylesheet" href="portfolio.css?v=8" />
 </head>
 <body class="lab-page">
   <a class="skip-link" href="#experienceList">Skip to experiences</a>
@@ -49,13 +48,13 @@
   <main class="lab-layout">
     <section class="lab-stage" id="labStage" aria-label="Interactive research lab">
       <div class="scene-layer" id="sceneLayer">
-        <img class="scene-image" id="sceneImage" src="assets/lab-scene.png" alt="Illustrated research desk filled with project artifacts, diagrams, models, a camera, and workshop materials." />
+        <img class="scene-image" id="sceneImage" src="assets/lab-scene.png?v=8" alt="Illustrated research desk filled with project artifacts, diagrams, models, a camera, and workshop materials." />
         <div class="hotspot-layer" id="hotspotLayer" aria-label="Project artifacts"></div>
         <a class="camera-link" id="cameraLink" href="https://incandescent-valkyrie-5f6126.netlify.app" target="_blank" rel="noopener" aria-label="Open Jackson's photography portfolio"></a>
       </div>
 
       <div class="interaction-helper" id="interactionHelper" role="status">
-        Hover an artifact or use the sidebar to explore projects.
+        Select an object or choose a project from the list.
       </div>
     </section>
 
@@ -64,9 +63,9 @@
         <div class="rail-heading">
           <div>
             <p class="eyebrow" id="railTitle">MY EXPERIENCES</p>
-            <span class="rail-subhead">SELECT A PROJECT TO EXPLORE</span>
+            <span class="rail-subhead"><span class="rail-desktop">SELECT A PROJECT TO EXPLORE</span><span class="rail-mobile">TAP AN OBJECT ABOVE OR CHOOSE A PROJECT</span></span>
           </div>
-          <span class="rail-count" id="railCount">08</span>
+          <span class="rail-count" id="railCount">12</span>
         </div>
         <div class="experience-list" id="experienceList"></div>
       </section>
@@ -119,7 +118,7 @@
     </div>
   </section>
 
-  <script src="portfolio-data.js"></script>
-  <script src="app.js"></script>
+  <script src="portfolio-data.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

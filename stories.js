@@ -1,101 +1,325 @@
-/* The first image(s) for each project live in portfolio-data.js so the lab and
-   project page share the same preview. The remaining files are in assets/stories/<story>/.
-   Replace any capture in place to keep the image order, captions and links. */
-window.PROJECT_STORIES = {
-  tesla: {
-    context: "Purdue UX capstone · Spring 2024",
-    title: "What will the car do next?",
-    intro: [
-      "The navigation says to turn right, but the car keeps going straight. What could have tipped you off before you reached the intersection?",
-      "Across two ride-alongs and a test drive, I saw how unsettling a missed turn or unexpected braking could be. For my independent capstone at Purdue, I explored how the Tesla Model Y could show drivers what it was about to do."
-    ],
-    caption: "The view from the back seat during one of my ride-alongs.",
-    heading: "A blue line on the windshield",
-    body: [
-      "I sketched 20 ideas and took three to drivers. One was a head-up display that would trace the car’s intended path on the windshield. If the blue line continued straight through the intersection, you’d see the missed turn coming.",
-      "Seventeen Tesla drivers who had used automation rated the concepts. The path scored highest. Compared with their current experience, average ratings rose about eight points out of 100 for both trust and perceived safety.",
-      "I recommended the display for further development. The differences weren’t statistically significant, and the drivers were rating sketches. I’d test whether they could actually spot a missed turn sooner."
-    ],
-    figures: [
-      { file: "recommendation.webp", alt: "Concept drawing of a blue curve over the road ahead and a description of the head-up display.", caption: "My recommendation for the Model Y. The line changes as the car’s plan changes." },
-      { file: "first-sketch.webp", alt: "Early pencil sketch of the road and a car from the driver’s seat.", caption: "An early pencil sketch of the view through the windshield." },
-      { file: "path.webp", alt: "Survey concept card showing a path that steers clear of a person next to a stopped vehicle.", caption: "The concept drivers saw in the survey. Someone is changing a tire by the road." },
-      { file: "zones.webp", alt: "Concept map with approved roads marked in blue.", caption: "A second concept would limit where a driver could turn automation on." },
-      { file: "lights.webp", alt: "Front and back views of a car with blue signal lights.", caption: "The third concept gave other road users a way to tell when automation was active." }
-    ],
-    resources: [
-      { file: "presentation.pdf", label: "Capstone slides", info: "43 pages" },
-      { file: "design-documentation.pdf", label: "Design documentation", info: "44 pages" }
-    ],
-    next: "E10"
-  },
-  zebra: {
-    context: "Zebra Technologies · Purdue UX design lead · Fall 2022",
-    title: "Is there an EKG machine I can use?",
-    intro: [
-      "Some nurses held on to equipment between patients because they didn’t know when they’d find another one. That made the next nurse’s search even harder.",
-      "I interviewed an emergency room nurse practitioner and mapped the trip from needing a piece of equipment to returning it. Even if you knew exactly where a machine was, it might be in use, out for repair or waiting to be cleaned."
-    ],
-    caption: "Our prototype on a Zebra handheld. Nurses could find equipment, check the floor map and flag a damaged device.",
-    heading: "Checking the floor before making the trip",
-    body: [
-      "I sketched a list of floors and marked each one “available” or “unavailable.” In the example, a nurse looking for an EKG machine could rule out two floors without leaving the room.",
-      "After sketching with nursing students, our team brought that idea into the prototype. The map paired each device with a location and a person to contact. A nurse who found a broken machine could scan its barcode to report it.",
-      "At the end of our 16 weeks, we handed Zebra the prototype, the journey map and the reasoning behind the design."
-    ],
-    figures: [
-      { file: "sketch.webp", alt: "Hand-drawn EKG machine search with floors one and two available and floors three and four unavailable.", caption: "My sketch of availability by floor." },
-      { file: "journey.webp", alt: "Map of a nurse’s search, from identifying a patient need through treatment and equipment return.", caption: "I mapped more than 14 steps, including where the search could stall and how equipment got back into circulation." },
-      { file: "emergency-equipment.webp", alt: "Equipment inventory grouped by what emergency teams need it for.", caption: "I started with emergency equipment because so many different tools can be needed at once." },
-      { file: "search.webp", alt: "Zebra search by equipment category, including IV pumps, EKGs and wheelchairs.", caption: "Category shortcuts offered another way to find a device without typing its name." }
-    ],
-    credit: "I worked with Brooke Miller, Caroline Risewick, Kelley McTyer, Olivia Le, Sophie Regele, Thomas Weese and Ruoshui Zhang in Purdue’s UX Experience Studio.",
-    next: "E11"
-  },
-  conga: {
-    context: "Conga · UX design intern · Summer 2022",
-    title: "A deadline in the subject line",
-    intro: [
-      "“Due 7/31” was one of the smallest changes I proposed during my summer at Conga. I wanted someone scanning their inbox to be able to spot an urgent signature request without opening the email.",
-      "My internship was exploratory. I started with the person sending a document on a desktop and ended up designing for the person opening it on a phone."
-    ],
-    caption: "The original signing request on the left and my Conga Sign concept on the right.",
-    heading: "How I got from 22 steps to one email",
-    body: [
-      "I mapped six stages and 22 steps in Conga Sign. The sender needed just a document and a recipient, but the screen made optional fields look important. Hitting Back could take you all the way home.",
-      "The signer was the person most likely to be on a phone. Their first encounter with Conga Sign might be a single line of text in their inbox. I sketched the exchange and put the date ahead of the sender’s name.",
-      "My internship ended before I could test the concept. I’d still like to hand someone a phone and see how quickly they can find the request that’s due today."
-    ],
-    figures: [
-      { file: "whiteboard.webp", alt: "Photographs of whiteboard sketches for a mobile signing flow.", caption: "I worked through the mobile screens on a whiteboard before drawing the email in Figma." },
-      { file: "flow.webp", alt: "Conga Sign journey diagram with linked stages for sending and signing a document.", caption: "The full journey showed where the work changed hands." },
-      { file: "create.webp", alt: "Original desktop form for creating a Conga Sign transaction.", caption: "Only a document and a recipient were required to start a transaction." },
-      { file: "icons.webp", alt: "Figma icon families with size and style variations.", caption: "A few of the 1,200+ icons I created for Conga’s design system." }
-    ],
-    credit: "Vincent Plummer was my UX mentor and Amy Reams was the product owner. I also worked on Conga’s design system, creating over 200 components and 1,200 icons and checking Figma against Storybook.",
-    next: "E12"
-  },
-  "dental-websmart": {
-    context: "Dental WebSmart · Purdue UX team · Spring 2021",
-    title: "Getting paid while the office is closed",
-    intro: [
-      "“Paid whether you’re in the office or not.” That was the appeal of electronic funds transfer for a dental practice. Getting set up was another story.",
-      "Our team interviewed four practice managers. Each insurer had its own application, often on a different website. On my first industry project at Purdue, we redesigned Dental WebSmart to help staff get ready once and keep track of every application."
-    ],
-    caption: "Our redesigned carrier list. An office manager could mark each application incomplete, in progress or complete.",
-    heading: "Before the first form",
-    body: [
-      "It’s frustrating to get halfway through a form and learn you need a voided check. We moved the list of documents to the beginning and explained why the practice needed each one.",
-      "Our clickable prototype let managers upload the paperwork in one place. They could go straight to an insurer’s application, record the status themselves and leave notes for the next time they signed in.",
-      "We assumed each manager worked at a single practice. During testing, someone asked about managing several offices from one account. That’s where I’d start the next round."
-    ],
-    figures: [
-      { file: "welcome.webp", alt: "The welcome screen lists a W-9, a voided check or bank letter and identity documents before the user starts.", caption: "The checklist we put at the front of onboarding." },
-      { file: "previous-carriers.webp", alt: "Earlier carrier table with a filters panel and small action icons.", caption: "The earlier carrier list gave staff little indication of which applications still needed work." },
-      { file: "upload.webp", alt: "Annotated design for uploading, reviewing and removing practice documents.", caption: "A practice could collect the documents it would need for multiple insurers." },
-      { file: "carrier-detail.webp", alt: "Carrier page showing application status, contacts, notes and links to the practice documents.", caption: "We brought the application and carrier details together so staff could resume work in one place." }
-    ],
-    credit: "I worked with Richie Arkanoff, Evan Burr, Janna Johns, Robert Porter, Aidan Sabatino, Alex Schrankel, Qimei Fu and Ryoma Okano on the web prototype and design documentation.",
-    next: "E09"
-  }
-};
+/* Public case studies. File names are relative to assets/stories/<project>/.
+   A chapter with more than one figure gets a simple image switcher. A figure
+   can also point to a file from the shared research or experience record. */
+(() => {
+  const { experiences, nasaResearch } = window.PORTFOLIO;
+  const { publication, poster } = nasaResearch;
+  const carrierList = experiences.find(item => item.story === "dental-websmart").cover[0];
+
+  window.PROJECT_STORIES = {
+    zebra: {
+      context: "Zebra Technologies · Purdue UX Experience Studio",
+      title: "Is there an EKG machine I can use?",
+      lead: "Some nurses held on to equipment between patients. When you’ve spent part of a shift hunting for a machine, it’s hard to give it up. Then the next nurse is the one searching.",
+      challenge: "How could we help hospital staff find a working, available device without giving nurses another tracking task during patient care?",
+      caption: "Three moments on a Zebra handheld. Find a device, check the floor and report damage.",
+      role: "UX design lead",
+      team: "8 Purdue designers",
+      timeline: "Fall 2022 · 16 weeks",
+      outputs: "Handheld prototype, journey map and design documentation",
+      chapters: [
+        {
+          label: "Methodology",
+          title: "What counts as available?",
+          body: [
+            "I interviewed an emergency room nurse practitioner, and our team sketched possible solutions with nursing students. We kept coming back to what a nurse would need to know before leaving a patient’s room.",
+            "I mapped emergency equipment first. A machine could be right down the hall and still be in use, getting cleaned, due for calibration or waiting on a repair."
+          ],
+          figures: [
+            { label: "Fieldwork", file: "co-design.webp", alt: "My remote interview with an ER nurse practitioner and a nursing student sketching at a table.", caption: "On the left, my interview with an ER nurse practitioner. On the right, a nursing student working through a possible solution." },
+            { label: "Equipment inventory", file: "emergency-equipment.webp", alt: "An emergency cart and a map of equipment, users, frustrations and use cases.", caption: "I cataloged the tools a team might need in an emergency, who uses them and what gets in the way." }
+          ]
+        },
+        {
+          label: "Journey mapping",
+          title: "Getting a machine back into circulation",
+          wide: true,
+          body: [
+            "I mapped more than 14 steps across four stages, from identifying a patient’s need to finding equipment, treating the patient and returning the device. The last step for one nurse determined what the next nurse could find. That’s why reporting a broken machine belonged in the same experience as searching for one."
+          ],
+          figures: [
+            { file: "journey.webp", alt: "Four stages of a nurse’s equipment search with decisions, unsuccessful searches and the path back to circulation.", caption: "My journey map follows a nurse through a shift. The branches in the middle show the different paths a search could take." }
+          ]
+        },
+        {
+          label: "Design and prototyping",
+          title: "Ruling out two floors in one glance",
+          body: [
+            "In my first sketch, floors three and four were marked unavailable. A nurse could rule out both before leaving the room. Our team built that idea into a mid-fidelity tracking prototype for a Zebra mobile computer.",
+            "Nurses could search by category, see the machine on a floor map and message the nurse associated with it. Reporting damage still meant extra work. Scanning the barcode let a nurse identify the machine without typing in its details."
+          ],
+          figures: [
+            { label: "Floor sketch", file: "sketch.webp", alt: "My handwritten EKG search shows available machines on floors one and two and none on three or four.", caption: "My first pass at answering the question a nurse had before setting off down the hall." },
+            { label: "Equipment search", file: "search.webp", alt: "A handheld screen showing equipment categories including EKGs, IV pumps and wheelchairs.", caption: "The prototype grouped equipment into familiar categories so nurses could start a search without typing." }
+          ]
+        }
+      ],
+      closing: {
+        label: "Handoff and value",
+        title: "What we left with Zebra",
+        body: [
+          "We gave Zebra the prototype and the journey map, along with a transition document linking the research and working files. A separate design document explained the decisions behind each screen. The next team could trace a feature all the way back to a problem nurses described.",
+          "As a lead, I had to learn when to stop polishing. A rough sketch that the team could question together was often the most useful thing I could bring to a meeting."
+        ]
+      },
+      credit: "I worked with Brooke Miller, Caroline Risewick, Kelley McTyer, Olivia Le, Sophie Regele, Thomas Weese and Ruoshui Zhang in Purdue’s UX Experience Studio.",
+      next: "E11"
+    },
+
+    conga: {
+      context: "Conga · Product design internship",
+      title: "A deadline in the subject line",
+      lead: "The change I wanted to test most was only eight characters long. “Due 7/31” put the deadline where someone scanning a crowded inbox on their phone could actually see it.",
+      challenge: "Conga gave me an open brief to explore electronic signatures. Where did people get stuck between sending a document and signing it, and what would I change first?",
+      caption: "The original request is on the left. In my version, the date comes before the sender’s name.",
+      role: "UX design intern",
+      team: "UX mentor and product owner",
+      timeline: "Summer 2022",
+      outputs: "Journey map, personas, mobile email concept and design system assets",
+      chapters: [
+        {
+          label: "Methodology",
+          title: "Two people, six stages and 22 steps",
+          wide: true,
+          body: [
+            "With no required deliverable, I started by trying Conga Sign as the sender and then as the signer. I drew every new screen, decision and action so I could see exactly where the work changed hands.",
+            "With the product owner, I narrowed the people involved to four roles. I built personas for a sales rep, a signer, a legal operations specialist and a Salesforce administrator."
+          ],
+          figures: [
+            { file: "flow.webp", alt: "The complete Conga Sign task flow across six stages, with branches for decisions, screens and actions.", caption: "I used diamonds for decisions, squares for screens and circles for actions. A single transaction took 22 steps to map." }
+          ]
+        },
+        {
+          label: "Content audit",
+          title: "What did the sender actually have to do?",
+          body: [
+            "The sales rep only needed to add a document and a recipient. The page gave optional transaction details so much space that it was hard to tell when you were done. Pressing Back could take you all the way home.",
+            "I annotated the desktop and mobile screens, then compared four competing products. Looking at the order of steps across products made me curious about what the signer saw first."
+          ],
+          figures: [
+            { label: "Original form", file: "create.webp", alt: "Desktop form to create a transaction with document and recipient controls above optional details.", caption: "On this screen, everything below the document and recipient could wait." },
+            { label: "Personas", file: "personas.webp", alt: "Salesforce administrator profile with core needs, frustrations and work habits beside the other three personas.", caption: "I checked the role descriptions against conversations with people at Conga. Each persona gave me a different reason to question a screen." },
+            { label: "Competitors", file: "compare.webp", alt: "DocuSign, SignNow and Conga Sign mobile dashboards side by side.", caption: "A sample from my comparison. I looked at which action each dashboard made easiest to find." }
+          ]
+        },
+        {
+          label: "Design exploration",
+          title: "The signer starts in an inbox",
+          body: [
+            "Of the four people I’d mapped, the signer was the one most likely to be on a phone. I’d spent a lot of time looking at what happened inside Conga Sign. This person might decide whether to act before the product ever opened.",
+            "I sketched the signing sequence on a whiteboard and redesigned the request in Figma. My internship ended before usability testing. I’d give someone an inbox full of requests and ask them to find the one due today."
+          ],
+          figures: [
+            { file: "whiteboard.webp", alt: "Photographs of whiteboard sketches exploring screens and actions for signing on a phone.", caption: "Working through the mobile sequence on a whiteboard helped me decide where the deadline belonged." }
+          ]
+        }
+      ],
+      closing: {
+        label: "Outputs and value",
+        title: "Which components could we use?",
+        body: [
+          "Alongside the Sign exploration, I created more than 200 components and 1,200 icons for Conga’s design system.",
+          "I also compared our Figma library with Storybook, where developers could see the components in code. I documented which variants were missing or out of date so the team could tell what was ready to use."
+        ],
+        figures: [
+          { label: "Inventory", file: "inventory.webp", alt: "Figma component variants compared with the corresponding examples in Storybook.", caption: "One comparison from my inventory. The rows made it easy to spot which variants existed in only one tool." },
+          { label: "Icon library", file: "icons.webp", alt: "Icon families in Figma organized by size and style.", caption: "A selection of the 1,200+ icons I created for the design system." }
+        ]
+      },
+      credit: "Vincent Plummer was my UX mentor. Amy Reams was the Conga Sign product owner.",
+      next: "E12"
+    },
+
+    "dental-websmart": {
+      context: "Dental WebSmart · Purdue UX Experience Studio",
+      title: "Getting paid while the office is closed",
+      lead: "“Paid whether you’re in the office or not.” That’s how one practice manager described the appeal of electronic funds transfer. Getting the first payment meant figuring out a different application for every insurer.",
+      challenge: "How could a dental office set up electronic payments for the first time and keep track of unfinished applications across insurance websites?",
+      cover: [{ file: "welcome.webp", alt: "Welcome page listing a W-9, a voided check or bank letter and proof of identity before enrollment." }],
+      caption: "We moved the paperwork checklist to the very beginning, before a manager could get halfway through a form.",
+      role: "UX designer",
+      team: "9 Purdue designers",
+      timeline: "Spring 2021",
+      outputs: "Clickable web prototype and a record of our design decisions",
+      chapters: [
+        {
+          label: "Methodology",
+          title: "“I love EFTs” and “EFT setup is tedious”",
+          body: [
+            "We heard both sentiments in interviews with four dental practice managers. Dental WebSmart wanted to cut payment turnaround from 30–90 days to 2–7 days through electronic funds transfer (EFT). Our job was to help practices get through enrollment.",
+            "We mapped the existing portal and annotated its screens in Miro. The dashboard gave space to charts and invoices, while the details a manager needed for one insurer were split across the Carriers and Applications tabs."
+          ],
+          figures: [
+            { label: "Content audit", file: "audit.webp", alt: "The old dashboard annotated with notes about who needed the graphs, invoices and provider data.", caption: "Our audit separated the information the sponsor used to run the service from the information a practice needed to enroll." },
+            { label: "Site map", file: "site-map.webp", alt: "Map of the original portal showing links among carriers, applications, providers and account information.", caption: "Following the links showed us how often someone would have to switch pages to finish one task." }
+          ]
+        },
+        {
+          label: "Onboarding",
+          title: "Getting the paperwork ready once",
+          body: [
+            "We walked through the process as Elsa, our office manager persona. Before she started, she could see which documents to gather. A small question mark explained why the service needed something as personal as her driver’s license.",
+            "Elsa could enter the practice information once and upload the documents. When an insurer required its own website, a pullout panel kept the practice details ready to copy and the files ready to download."
+          ],
+          figures: [
+            { label: "Upload", file: "upload.webp", alt: "Annotated upload screen showing how to add, review and remove documents.", caption: "We designed one place to gather the paperwork several insurers might request." },
+            { label: "Quick access", file: "quick-access.webp", alt: "Slide-out panel with copy buttons for practice information and links to saved documents.", caption: "The panel kept frequently requested details close by while Elsa worked through an outside application." }
+          ]
+        },
+        {
+          label: "Prototype and testing",
+          title: "What did I finish last time?",
+          body: [
+            "We merged each carrier’s contact details, application link and notes. Because enrollment happened on other sites, the manager marked each application’s status by hand.",
+            "We tested the clickable prototype with Purdue students and a dental insurance coordinator, then walked through it with our sponsor. One task was to upload a W-9. We also found places where an icon needed words. Three gray dots became “Not Started.”"
+          ],
+          figures: [
+            { label: "Redesign", ...carrierList, caption: "A manager could check the status of every carrier before picking up an application again." },
+            { label: "Original", file: "previous-carriers.webp", alt: "The earlier carrier table with filters and small action icons.", caption: "The original list left application progress on a separate page." },
+            { label: "Details", file: "carrier-detail.webp", alt: "Combined page for carrier contacts, notes, documents and enrollment progress.", caption: "We put the carrier’s phone number, the application and the manager’s notes in one place." },
+            { label: "Testing", file: "usability.webp", alt: "Upload task and the change from three gray circles to the text Not Started.", caption: "An example of a test task and the status label we revised after testing." }
+          ]
+        }
+      ],
+      closing: {
+        label: "Outputs and value",
+        title: "What if I manage several offices?",
+        body: [
+          "We handed Dental WebSmart a mid-fidelity prototype and the reasoning behind the changes. A first-time manager could prepare once, work through carriers over several visits and see where to resume.",
+          "This was my first industry project. We’d assumed one manager meant one practice. During testing someone asked about managing several offices from a single account. That question would change everything from the first sign-in to which bank documents appear in the panel."
+        ]
+      },
+      credit: "I worked with Richie Arkanoff, Evan Burr, Janna Johns, Robert Porter, Aidan Sabatino, Alex Schrankel, Qimei Fu and Ryoma Okano. Chris Haines was our project sponsor.",
+      next: "E07"
+    },
+
+    nasa: {
+      context: "NASA-funded research · Purdue RETH Institute",
+      title: "When Mission Control can’t answer right away",
+      lead: "One participant recalled seeing about twenty red and yellow lights during an ammonia alarm on the International Space Station. The team on the ground was already looking into it. But was the alarm real?",
+      challenge: "On the way to Mars, a crew might have to act before a reply reaches them. What would they need to see to make that call themselves?",
+      caption: "We used experiences from the space station to imagine how a crew might work on Mars.",
+      role: "Undergraduate researcher",
+      team: "Purdue RETH Institute",
+      timeline: "2021 to 2024",
+      outputs: "Interview analysis, habitat display concepts, a paper and a poster",
+      chapters: [
+        {
+          label: "Methodology",
+          title: "Reconstructing a moment on shift",
+          body: [
+            "We began with research on how people adapt when a system behaves unexpectedly. Then we asked astronauts, flight controllers and engineers to walk us through specific incidents on the International Space Station.",
+            "In semi-structured interviews, we used cognitive task analysis to draw out the judgments behind each action. Which display did you look at first? What told you something was off? When did you bring someone else in?",
+            "I started by shadowing the lead interviewer and asking follow-up questions. Across the study, our team interviewed 23 experts and collected more than 45 hours of material."
+          ],
+          figures: [
+            { file: "interview.webp", alt: "A remote interview from the study with the other participants blurred.", caption: "Talking with an astronaut about their experience on the space station." }
+          ]
+        },
+        {
+          label: "Interview analysis",
+          title: "“There’s too much to watch.”",
+          wide: true,
+          body: [
+            "A former capsule communicator, the person who speaks to the crew from the ground, described using quiet moments to check displays. If a colleague called out a problem, they wanted to know what had just changed.",
+            "I coded the same passage for monitoring, anticipation and managing attention. All three were happening before an alarm sounded. That gave us a reason to design for the quiet part of a shift, too."
+          ],
+          figures: [
+            { file: "coding.webp", alt: "A highlighted interview excerpt connected to codes for anticipating, monitoring, communication and managing attention.", caption: "One example from my transcript analysis. We compared coded moments across interviews to find patterns in how teams stayed aware." }
+          ]
+        }
+      ],
+      closing: {
+        label: "Outputs and value",
+        title: "What should stay in view?",
+        body: [
+          "One controller kept plots for a very unlikely failure front and center. Another described using limit lines to judge how close a reading was to trouble. I helped turn accounts like these into scenarios and display concepts for a Mars habitat.",
+          "Our SpaceCHI paper explores how to use those adaptations to generate design ideas. I later presented the interview findings at Purdue, where our poster received a first-place Academic Unit Award."
+        ],
+        figures: [
+          { label: "Research poster", file: "resilience.jpg", alt: "Purdue research poster on how NASA flight controllers build resilience in ISS operations.", caption: "The 2023 poster brings together the experiences of people on the ground and in orbit." },
+          { label: "Workshop paper", src: nasaResearch.paperPreview, alt: "First page of the paper on adaptive performance in extraterrestrial habitats.", caption: "Our SpaceCHI 2022 workshop paper outlines how real adjustments and workarounds can inform future interfaces." }
+        ]
+      },
+      resources: [
+        { href: poster.href, label: "ISS resilience poster", info: "2023" },
+        { href: publication.href, label: "SpaceCHI workshop paper", info: "2022" }
+      ],
+      credit: "I worked with Paul Parsons and Zixu Zhang at Purdue University. NASA supported our work through Purdue’s RETH Institute.",
+      next: "E09"
+    },
+
+    tesla: {
+      context: "Purdue UX capstone · Tesla Model Y",
+      title: "What will the car do next?",
+      lead: "Your navigation says to turn right. The intersection gets closer, but the car keeps going straight. At what point would you realize it was going to miss the turn?",
+      challenge: "For my independent capstone at Purdue, I wanted to find out whether seeing the Model Y’s next move could change a driver’s sense of safety and trust in automation.",
+      caption: "The view from the back seat during one of my ride-alongs.",
+      role: "UX researcher and designer",
+      team: "Independent capstone",
+      timeline: "Spring 2024",
+      outputs: "Three concept cards, driver survey and design recommendations",
+      chapters: [
+        {
+          label: "Methodology",
+          title: "Two hours in the car",
+          body: [
+            "On two ride-alongs I watched drivers interact with the car and asked about moments that surprised them. Then I took a test drive myself. Missed turns and unexpected braking made me wonder where the driver’s expectations first diverged from the car’s plan.",
+            "I reviewed research, spoke with two industry experts and compared six automated systems, from Ford’s BlueCruise to a Boeing 737 autopilot. I narrowed my sketches to three ideas to put in front of drivers."
+          ],
+          figures: [
+            { file: "first-sketch.webp", alt: "Pencil sketch of the road, steering wheel and a car ahead.", caption: "My early sketch of the driver’s view. I wanted to show what would happen a few seconds farther down the road." }
+          ]
+        },
+        {
+          label: "Concept testing",
+          title: "Would the car give someone changing a tire enough room?",
+          body: [
+            "In one scenario, a person is changing a tire on the shoulder. A blue line on the windshield bends away from them, showing the car’s intended path. The other concepts limited where automation could be turned on or used exterior lights to tell other road users when it was active.",
+            "After a think-aloud pilot, I revised the scenarios and survey. Seventeen Tesla drivers with automation experience rated their current experience and each concept."
+          ],
+          figures: [
+            { label: "Path", file: "path.webp", alt: "Concept card showing a blue path bending around a person changing a tire beside a stopped vehicle.", caption: "The head-up display showed the intended path in the driver’s line of sight." },
+            { label: "Zones", file: "zones.webp", alt: "Concept map with roads approved for automation shown in blue.", caption: "Activation zones would limit automation to specific roads." },
+            { label: "Lights", file: "lights.webp", alt: "Front and rear drawings of a vehicle with blue signal lights.", caption: "An exterior signal would tell nearby drivers and pedestrians when automation was active." }
+          ]
+        },
+        {
+          label: "Survey results",
+          title: "Drivers rated the path highest",
+          body: [
+            "The path concept averaged 8.09 points higher for perceived safety and 8.58 points higher for trust than the drivers’ current experience. Those differences weren’t statistically significant.",
+            "The drivers were responding to sketches. The ratings helped me choose what to prototype next. They couldn’t tell me whether anyone would actually drive more safely."
+          ],
+          table: {
+            caption: "Average driver ratings out of 100",
+            headings: ["Experience", "Perceived safety", "Trust"],
+            rows: [
+              ["Current experience", "69.36", "66.91"],
+              ["Windshield path", "77.45", "75.49"],
+              ["Activation zones", "68.63", "67.65"],
+              ["Exterior lights", "71.57", "72.54"]
+            ],
+            note: "17 drivers · Design documentation, page 24"
+          }
+        }
+      ],
+      closing: {
+        label: "Recommendations and value",
+        title: "Back to that missed turn",
+        body: [
+          "I recommended first studying the moments when a driver and the car expect different things. For the next prototype, I’d put the path on the windshield and test whether drivers notice a missed turn earlier. If the line goes straight while navigation says right, when do they intervene?",
+          "Longer term, I recommended exploring a shared signal for automation. A pedestrian crossing the street shouldn’t have to recognize the make of a car to understand what its lights mean."
+        ],
+        figures: [
+          { file: "recommendation.webp", alt: "Final recommendation showing a projected blue curve on the road and the reasoning behind the design.", caption: "My near-term recommendation for the Model Y, drawn from the three concepts drivers reviewed." }
+        ]
+      },
+      resources: [
+        { file: "presentation.pdf", label: "Capstone slides", info: "43 pages" },
+        { file: "design-documentation.pdf", label: "Design documentation", info: "44 pages" }
+      ],
+      next: "E10"
+    }
+  };
+})();

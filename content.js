@@ -1,4 +1,4 @@
-/* Behaviors shared by the research shelf and the personal interest collection. */
+/* Behaviors shared by the research shelf and the personal photo album. */
 (() => {
   const portfolio = window.PORTFOLIO;
   const make = (tag, className, text) => {
@@ -117,31 +117,10 @@
     if (selected) { selected.open = true; requestAnimationFrame(() => selected.scrollIntoView()); }
   }
 
-  const detail = document.getElementById("interestDetail");
-  if (detail) {
-    const interests = {
-      photography: { title: "Photography", text: "I enjoy photographing sports and wildlife.", link: portfolio.config.photographyUrl, label: "View photography portfolio ↗" },
-      gym: { title: "Gym", text: "The gym is where I reset and build consistency outside work." },
-      chess: { title: "Chess", text: "I enjoy the mix of planning, pattern recognition, and adapting to the next move." },
-      clarinet: { title: "Clarinet", text: "I play clarinet and enjoy the combination of listening, technique, and expression." },
-      nature: { title: "Nature & birding", text: "I enjoy birding and spending time outdoors." },
-      watercolor: { title: "Watercolor", text: "I paint with watercolor and enjoy experimenting with color and texture." },
-      graphics: { title: "Graphic design", text: "I explore visual ideas through typography, color, and layout." }
-    };
-    document.querySelectorAll("[data-interest]").forEach(button => {
-      button.addEventListener("click", () => {
-        const selected = interests[button.dataset.interest];
-        if (!selected) return;
-        document.querySelectorAll("[data-interest]").forEach(other => other.setAttribute("aria-pressed", String(other === button)));
-        detail.dataset.interest = button.dataset.interest;
-        document.getElementById("interestTitle").textContent = selected.title;
-        document.getElementById("interestText").textContent = selected.text;
-        const illustration = document.getElementById("interestIllustration");
-        illustration.replaceChildren(button.querySelector("svg").cloneNode(true));
-        const link = document.getElementById("interestLink");
-        link.hidden = !selected.link;
-        if (selected.link) { link.href = selected.link; link.textContent = selected.label; }
-      });
-    });
+  const album = document.getElementById("album");
+  if (album) {
+    const photography = document.getElementById("photography");
+    photography.href = portfolio.config.photographyUrl;
+    window.setupGallery(album, "Jackson’s photo album");
   }
 })();

@@ -7,6 +7,112 @@
   const carrierList = experiences.find(item => item.story === "dental-websmart").cover[0];
 
   window.PROJECT_STORIES = {
+    "2048": {
+      context: "Everyday Futures · TANG Future World Sprint",
+      title: "Welcome to 2048",
+      lead: "Someone born in 2026 will be 22 in 2048. By then, they could be serving aboard a ship we’re designing today.",
+      challenge: "How do we design for that sailor when our idea of a normal day comes from 2026?",
+      caption: "Meet Veronica, a seventh grader in 2048. I designed and built Team Surge’s interactive app so visitors could explore her world.",
+      role: "Team Drift lead, graphics and UX/UI development",
+      team: "TANG Lab · Three sprint teams",
+      timeline: "Sprint · August 3–6, 2026",
+      outputs: "Interactive app for Team Surge. Graphic novel in development for Team Drift.",
+      chapters: [
+        {
+          label: "Sprint methodology · Team Drift",
+          title: "Would you still go to the game?",
+          body: [
+            "I led Team Drift during a four-day sprint at the TANG Lab in Columbia, Maryland. We started by imagining six generations living in 2048. Each team then paired two of twelve areas of daily life to build a world.",
+            "We paired mobility with sports, entertainment and culture. Imagine putting on a pair of glasses to watch your kid’s game from the sidelines without leaving home. Would your kid say you were there? We built Drifting Together around a family facing choices like that."
+          ],
+          figures: [
+            { label: "In the lab", file: "workshop.webp", alt: "Participants discussing sketches and arranging references on the wall during the TANG sprint.", caption: "Inside the TANG Lab during the sprint, photographed for First Signal." },
+            { label: "Sprint framework", file: "framework.webp", alt: "Six generations from Gen X to Gen Gamma and the twelve areas of daily life the teams could pair.", caption: "First Signal lays out the six generations and the twelve starting points for building a world." }
+          ]
+        },
+        {
+          label: "Graphic development · Team Surge",
+          title: "Five sketches on the wall",
+          body: [
+            "I led graphic development for the project and took on the UX/UI for Team Surge’s app. The team had paired health care with logistics. They sketched five people for 2048 of Separation, a world where your income shapes which foods, treatments and services reach your door.",
+            "I wanted visitors to recognize Veronica even when her portrait shrank to a dot on the map. Her pink hair and soccer jersey carry through from the introduction to her profile and the side-by-side comparisons."
+          ],
+          figures: [{
+            file: "sketches.webp",
+            alt: "Team Surge’s early pencil sketches of Leo, Catherine, Veronica, Ken and Sophia, in that order.",
+            caption: "Team Surge’s sketches in First Signal, paired with the portraits from the app.",
+            portraits: [
+              { label: "Leo", file: "leo.webp", alt: "Leo, a trucking company founder, in a blue polo." },
+              { label: "Catherine", file: "catherine.webp", alt: "Catherine, a retired nurse and gardening teacher, holding flowers." },
+              { label: "Veronica", file: "veronica.webp", alt: "Veronica with pink hair, a soccer ball and her number five jersey." },
+              { label: "Ken", file: "ken.webp", alt: "Ken, a Marine and a single father, carrying his son." },
+              { label: "Sophia", file: "sophia.webp", alt: "Sophia, a paramedic in rural Wyoming, with dark hair and a green sweater." }
+            ]
+          }]
+        },
+        {
+          label: "Interactive app · Team Surge",
+          title: "A gardening class connects two lives",
+          wide: true,
+          body: [
+            "Veronica is 12. Catherine is 75. Follow the line between them on the map and you’ll find the online gardening class Catherine teaches. Veronica learns to grow her own food. Catherine gets to know people outside her neighborhood.",
+            "I put the story beside the map on desktop and below it on the vertical kiosk. Visitors can compare the pair, ask them questions or build a day of their own through six choices, starting with where they’d like to wake up."
+          ],
+          action: "Try the interactive app",
+          figures: [
+            {
+              label: "World map", file: "garden.webp",
+              alt: "The desktop map highlights the connection between Veronica and Catherine, with their online class explained on the right.",
+              companion: { file: "garden-kiosk.webp", alt: "The portrait kiosk keeps Veronica and Catherine above the details of their gardening class." },
+              caption: "Selecting the gardening class brings its two participants forward on the map."
+            },
+            {
+              label: "Compare people", file: "compare.webp",
+              alt: "A side-by-side view of Veronica and Catherine comparing income, education, home, care and community.",
+              companion: { file: "compare-kiosk.webp", alt: "Veronica and Catherine’s side-by-side comparison on the portrait kiosk." },
+              caption: "Compare how Veronica’s family tracks her health with the technology Catherine uses to live independently."
+            },
+            {
+              label: "Your day", file: "your-day.webp",
+              alt: "The first choice in Create Your Day asks where the visitor would like to wake up and shows six spaces for their answers.",
+              companion: { file: "your-day-kiosk.webp", alt: "On the kiosk, the first question sits above the six choices that will make up a visitor’s day." },
+              caption: "The visitor’s day takes shape one choice at a time. Each answer leads back to a person or an idea on the map."
+            }
+          ]
+        },
+        {
+          label: "A workshop prompt · Team Wake",
+          title: "Who can afford an afternoon off the record?",
+          body: [
+            "In Team Wake’s magazine, New DAi 2048, guests pay to spend four hours at an estate where their devices stop recording. They read, peel apples and play cards.",
+            "That’s the kind of detail a facilitator can bring into the next Navy workshop. If a sailor grew up in a world where privacy cost extra, what would they expect the Navy to record about them on duty? What about off duty?"
+          ],
+          figures: [
+            { file: "afternoon.webp", alt: "An illustrated magazine article showing guests reading and sitting by the water away from recording devices.", caption: "“The New Status Symbol: An Unrecorded Afternoon” from New DAi 2048, pages 40–41." }
+          ],
+          publications: [
+            { title: "Future World Sprint Primer", file: "primer.webp", document: "future-world-sprint-primer", detail: "The original brief", size: "789 KB" },
+            { title: "First Signal", file: "first-signal.webp", document: "first-signal", detail: "A first look at all three worlds", size: "1.9 MB" },
+            { title: "New DAi 2048", file: "new-dai.webp", document: "new-dai-2048-magazine", detail: "Team Wake’s magazine", size: "70.6 MB" }
+          ]
+        }
+      ],
+      closing: {
+        // After publication, add action: "Read the graphic novel" and href with the public URL.
+        label: "Graphic novel in development · Team Drift",
+        title: "Drifting Together",
+        body: [
+          "I’m now leading development of the full graphic novel that grew out of Team Drift’s sprint. We’re following one family through a day in 2048, when they can spend time together from hundreds of miles apart.",
+          "I keep coming back to that parent on the sidelines. When does it still matter to make the trip? We’ll publish the finished novel on the Welcome to 2048 site."
+        ],
+        figures: [
+          { file: "drift.webp", alt: "The Team Drift spread from First Signal shows family sketches, workshop notes and ideas about transportation and telepresence.", caption: "Team Drift’s original sketches and workshop notes in First Signal, where we introduced the family." }
+        ]
+      },
+      credit: "I led Team Drift during the sprint and am leading its graphic novel. I also led graphic development and designed and built the app for Team Surge. Team Wake developed the world behind New DAi 2048. The sprint photographs, sketches and publications come from the TANG Future World Sprint.",
+      next: "E07"
+    },
+
     zebra: {
       context: "Zebra Technologies · Purdue UX Experience Studio",
       title: "Is there an EKG machine I can use?",
@@ -190,7 +296,7 @@
         ]
       },
       credit: "I worked with Richie Arkanoff, Evan Burr, Janna Johns, Robert Porter, Aidan Sabatino, Alex Schrankel, Qimei Fu and Ryoma Okano. Chris Haines was our project sponsor.",
-      next: "E07"
+      next: "E03"
     },
 
     nasa: {

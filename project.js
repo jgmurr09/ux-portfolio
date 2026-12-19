@@ -1,6 +1,6 @@
 /* Public stories and restricted/pending routes share the same disclosure metadata as the lab. */
 (() => {
-  const { experiences, config, studentProjects, nasaResearch } = window.PORTFOLIO;
+  const { experiences, config, studentProjects } = window.PORTFOLIO;
   const id = new URLSearchParams(location.search).get("id");
   const exp = experiences.find(experience => experience.id === id);
   const root = document.getElementById("projectContent");
@@ -20,7 +20,6 @@
       ${notice}
       <h1>${escape(exp.title)}</h1>
       <p class="project-summary">${escape(exp.challenge)}</p>
-      ${exp.id === "E07" ? '<p class="project-context">NASA funded research at Purdue, 2021 to 2024</p>' : ""}
     </header>`;
   if (exp.access !== "public") {
     if (exp.access !== "controlled") root.insertAdjacentHTML("beforeend", `<a class="text-link" href="${escape(contact)}">Ask about this project ↗</a>`);
@@ -35,44 +34,91 @@
     back.href = `index.html#${exp.id}`;
     const prose = paragraphs => paragraphs.map(text => `<p>${escape(text)}</p>`).join("");
     const media = (item, lazy = true) => {
-      const src = escape(folder + item.file);
+      const src = escape(item.src || folder + item.file);
       return `<a href="${src}" data-photo data-caption="${escape(item.caption || item.alt)}" aria-label="Enlarge image. ${escape(item.alt)}">
         <img src="${src}" alt="${escape(item.alt)}" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'}>
       </a>`;
     };
-    const [feature, ...archive] = story.figures;
-    const downloads = (story.resources || []).map(item =>
-      `<a class="text-link" target="_blank" rel="noopener noreferrer" href="${escape(folder + item.file)}">${escape(item.label)} <span>PDF · ${escape(item.info)} ↗</span></a>`
+
+    // Each figure stays in the shared, zoomable gallery, including inactive tabs.
+    function figures(chapter, index) {
+      const items = chapter.figures;
+      if (!items?.length) return "";
+      const multiple = items.length > 1;
+      const id = `fig-${index}`;
+      const tabs = multiple ? `
+        <div class="story-tabs" role="tablist" aria-label="${escape(chapter.label)} images">
+          ${items.map((item, i) => `<button type="button" role="tab" id="${id}-tab-${i}"
+            aria-selected="${i === 0}" aria-controls="${id}-panel-${i}" tabindex="${i ? -1 : 0}">${escape(item.label)}</button>`).join("")}
+        </div>` : "";
+      return `<div class="story-figures">${tabs}
+        ${items.map((item, i) => `
+          <div ${multiple ? `role="tabpanel" id="${id}-panel-${i}" aria-labelledby="${id}-tab-${i}"` : ""} ${i ? "hidden" : ""}>
+            <figure>
+              <div class="story-paper">${media(item)}</div>
+              <figcaption>${escape(item.caption)}</figcaption>
+            </figure>
+          </div>`).join("")}
+      </div>`;
+    }
+    function ratings(data) {
+      if (!data) return "";
+      return `<div class="story-ratings">
+        <table>
+          <caption>${escape(data.caption)}</caption>
+          <thead><tr>${data.headings.map(h => `<th scope="col">${escape(h)}</th>`).join("")}</tr></thead>
+          <tbody>${data.rows.map(([name, ...values]) => `
+            <tr><th scope="row">${escape(name)}</th>${values.map(v => `<td>${escape(v)}</td>`).join("")}</tr>`).join("")}
+          </tbody>
+        </table>
+        <p>${escape(data.note)}</p>
+      </div>`;
+    }
+    const resources = (story.resources || []).map(item =>
+      `<a class="text-link" target="_blank" rel="noopener noreferrer" href="${escape(item.href || folder + item.file)}">${escape(item.label)} <span>PDF · ${escape(item.info)} ↗</span></a>`
     ).join("");
-    const count = archive.length;
+    function section(chapter, index) {
+      const end = chapter === story.closing;
+      const full = chapter.wide || (!chapter.figures && !chapter.table);
+      const heading = `chapter-${index}`;
+      const position = full ? "wide" : (index % 2 ? "right" : "left");
+      return `<section class="story-chapter story-chapter--${position}${end ? " story-closing" : ""}" aria-labelledby="${heading}">
+        <div class="story-copy">
+          <div class="story-heading">
+            <p class="section-label">${escape(chapter.label)}</p>
+            <h2 id="${heading}">${escape(chapter.title)}</h2>
+          </div>
+          <div class="story-body">
+            ${prose(chapter.body)}
+            ${end && resources ? `<div class="story-downloads">${resources}</div>` : ""}
+            ${end && story.credit ? `<details class="story-credits"><summary>Project team</summary><p>${escape(story.credit)}</p></details>` : ""}
+          </div>
+        </div>
+        ${figures(chapter, index)}
+        ${ratings(chapter.table)}
+      </section>`;
+    }
+    const overview = [["My role", story.role], ["Team", story.team], ["Timeline", story.timeline], ["Deliverables", story.outputs]];
     root.innerHTML = `
       <article class="story story--${escape(exp.story)}" aria-labelledby="storyTitle">
         <header class="story-opening">
           <div class="story-copy">
             <p class="section-label">${escape(story.context)}</p>
             <h1 id="storyTitle">${escape(story.title)}</h1>
-            ${prose(story.intro)}
+            <p>${escape(story.lead)}</p>
+            <div class="story-challenge"><h2>The challenge</h2><p>${escape(story.challenge)}</p></div>
           </div>
           <figure class="story-cover">
-            <div class="story-paper">${exp.cover.map(item => media(item, false)).join("")}</div>
+            <div class="story-paper">${(story.cover || exp.cover).map(item => media(item, false)).join("")}</div>
             <figcaption>${escape(story.caption)}</figcaption>
           </figure>
         </header>
-        <section class="story-work" aria-labelledby="storyHeading">
-          <div class="story-copy">
-            <h2 id="storyHeading">${escape(story.heading)}</h2>
-            ${prose(story.body)}
-            ${downloads ? `<div class="story-downloads">${downloads}</div>` : ""}
-            ${story.credit ? `<details class="story-credits"><summary>${exp.story === "conga" ? "Team and design system work" : "Project team"}</summary><p>${escape(story.credit)}</p></details>` : ""}
-          </div>
-          <figure class="story-feature">
-            <div class="story-paper">${media(feature)}</div>
-            <figcaption>${escape(feature.caption)}</figcaption>
-          </figure>
-        </section>
+        <dl class="story-overview" aria-label="Project overview">
+          ${overview.map(([key, value]) => `<div><dt>${escape(key)}</dt><dd>${escape(value)}</dd></div>`).join("")}
+        </dl>
+        ${[...story.chapters, story.closing].map(section).join("")}
         <div class="story-archive">
-          ${archive.map(item => `<a href="${escape(folder + item.file)}" data-photo data-caption="${escape(item.caption)}" data-alt="${escape(item.alt)}" hidden></a>`).join("")}
-          <button type="button" class="text-link gallery-open" data-show-album="${exp.cover.length + 1}">View ${count} more project images <span aria-hidden="true">↗</span></button>
+          <button type="button" class="text-link gallery-open" data-show-album="0">View all project images <span aria-hidden="true">↗</span></button>
           ${exp.related ? `<a class="text-link" href="${escape(exp.related.href)}">Also at Purdue · ${escape(exp.related.label)} →</a>` : ""}
         </div>
         <footer class="story-footer">
@@ -80,26 +126,41 @@
           <a href="project.html?id=${next.id}" class="story-next"><span>Next project</span>${escape(next.title)} →</a>
         </footer>
       </article>`;
+
+    root.querySelectorAll('[role="tablist"]').forEach(list => {
+      const tabs = [...list.querySelectorAll('[role="tab"]')];
+      const select = target => {
+        tabs.forEach(tab => {
+          const selected = tab === target;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+        });
+      };
+      tabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => select(tab));
+        tab.addEventListener("keydown", event => {
+          const n = tabs.length;
+          const at = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[event.key];
+          if (at === undefined) return;
+          event.preventDefault();
+          select(tabs[at]);
+          tabs[at].focus();
+        });
+      });
+    });
+    // Give wide diagrams an explicit zoom control, especially useful on touchscreens.
+    root.querySelectorAll("a[data-photo]").forEach((link, index) => {
+      const caption = link.closest(".story-chapter--wide")?.querySelector("figcaption");
+      if (!caption) return;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "text-link gallery-open";
+      button.dataset.showAlbum = String(index);
+      button.textContent = "Enlarge ↗";
+      caption.append(button);
+    });
     window.setupGallery(root, exp.title);
-    return;
-  }
-  if (exp.id === "E07") {
-    const paper = nasaResearch.publication;
-    root.insertAdjacentHTML("beforeend", `
-      <section class="nasa-research-overview" aria-label="NASA habitat research highlights">
-        <div class="nasa-study-column">
-          <section class="nasa-team-study" aria-labelledby="nasaStudyTitle">
-            <div class="nasa-study-heading"><p class="section-label" id="nasaStudyTitle">${escape(nasaResearch.studyLabel)}</p><img src="assets/orgs/nasa.png" alt="" width="52" height="52"></div>
-            <dl class="nasa-study-metrics">${nasaResearch.metrics.map(metric => `<div><dt>${escape(metric.label)}</dt><dd>${escape(metric.value)}</dd></div>`).join("")}</dl>
-            <p>${escape(nasaResearch.studySummary)}</p>
-          </section>
-          <section class="nasa-contribution" aria-labelledby="nasaContributionTitle"><h2 id="nasaContributionTitle">My contribution</h2><p>${escape(nasaResearch.contribution)}</p><p>${escape(nasaResearch.designExploration)}</p><div class="nasa-themes"><span class="section-label">RESEARCH THEMES</span><ul>${nasaResearch.themes.map(theme => `<li>${escape(theme)}</li>`).join("")}</ul></div></section>
-        </div>
-        <article class="nasa-publication" aria-labelledby="nasaPaperTitle">
-          <a class="nasa-paper-preview" href="${escape(paper.href)}" target="_blank" rel="noopener noreferrer" aria-label="Read the SpaceCHI 2022 paper"><img src="${escape(nasaResearch.paperPreview)}" alt="First page of Adaptive Performance: A Generative Theory for HCI Design in Extraterrestrial Habitats." loading="lazy"></a>
-          <div class="nasa-paper-copy"><p class="section-label">SPACECHI WORKSHOP / CHI 2022</p><h2 id="nasaPaperTitle">Adaptive performance in habitat design</h2><p>Our workshop paper explores how adaptive performance can help generate ideas for tools and displays in future habitats.</p><a class="text-link" href="${escape(paper.href)}" target="_blank" rel="noopener noreferrer">Read the paper ↗</a><details class="nasa-paper-details"><summary>Paper details</summary><p class="nasa-paper-title">${escape(paper.title)}</p><p>${escape(paper.authors)}. ${escape(paper.venue)}.</p></details></div>
-        </article>
-      </section>`);
     return;
   }
   if (exp.id === "E08") {

@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css?v=11">
   <link rel="stylesheet" href="styles.css?v=11">
   <link rel="stylesheet" href="portfolio.css?v=11">
-  <link rel="stylesheet" href="stories.css?v=11">
+  <link rel="stylesheet" href="stories.css?v=13">
 </head>
 <body class="content-page editorial-page about-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -37,42 +37,76 @@
       </figure>
     </section>
     <section class="album" id="album" aria-labelledby="albumTitle">
-      <div class="album-heading">
-        <h2 id="albumTitle">From my camera roll</h2>
-        <button type="button" class="text-link gallery-open" data-show-album="0">View all 11 photos <span aria-hidden="true">↗</span></button>
-      </div>
+      <h2 id="albumTitle" class="album-heading">From my camera roll</h2>
       <div class="album-pictures">
-        <figure>
+        <figure aria-label="Chess">
           <a href="assets/about/chess.webp" data-photo aria-label="Open my childhood chess photo">
             <img loading="lazy" decoding="async" src="assets/about/chess.webp" width="618" height="462" alt="A young Jackson reaching across a chessboard.">
           </a>
           <figcaption>I started playing chess when I was four and went on to win five Kentucky state titles. I’m still up for a game.</figcaption>
         </figure>
-        <figure>
+        <figure aria-label="Classical music">
           <a href="assets/about/field-museum.webp" data-photo aria-label="Open the Field Museum photo">
             <img loading="lazy" decoding="async" src="assets/about/field-museum.webp" width="524" height="524" alt="Jackson with his grandmother at the Field Museum.">
           </a>
           <figcaption>My grandmother and me after a middle school concert at the Field Museum. I picked up the clarinet in fourth grade. By high school, I was taking it to Europe.</figcaption>
         </figure>
-        <figure>
-          <a href="assets/about/bird.webp" data-photo aria-label="Open my photograph of a bird in flight">
-            <img loading="lazy" decoding="async" src="assets/about/bird.webp" width="1072" height="710" alt="A bird in flight, silhouetted against a white sky.">
+        <figure aria-label="Photography">
+          <a href="assets/about/split-second.webp" data-photo aria-label="Open Split Second, my photograph of Purdue football">
+            <img loading="lazy" decoding="async" src="assets/about/split-second.webp" width="1600" height="1067" alt="A Purdue receiver reaches for the football between two Syracuse defenders.">
           </a>
-          <figcaption>I’ve never been very good at sitting still. Give me a camera and a bird to watch and I can make an exception.</figcaption>
+          <figcaption>I call this one <em>Split Second</em>. I shot it from the sideline at Purdue, and I like that it leaves you guessing who came down with the ball.</figcaption>
         </figure>
+        <figure aria-label="Leadership">
+          <a href="assets/about/residence-hall.webp" data-photo aria-label="Open my Purdue RA staff photo">
+            <img loading="lazy" decoding="async" src="assets/about/residence-hall.webp" width="704" height="526" alt="Our 2022–23 Purdue resident assistant staff posing together.">
+          </a>
+          <figcaption>Our 2022–23 RA crew at Purdue. Over three years in the residence halls, I got to call more than 200 students my neighbors.</figcaption>
+        </figure>
+        <figure aria-label="Goal setting">
+          <a href="assets/about/daily-goals.webp" data-photo aria-label="Open my handwritten goals">
+            <img loading="lazy" decoding="async" src="assets/about/daily-goals.webp" width="642" height="642" alt="My college whiteboard with daily goals, from keeping my phone away for the first hour to raising my hand once per class.">
+          </a>
+          <figcaption>In college I put “raise my hand in class” on my daily goals board. I even wrote myself a loophole for lectures.</figcaption>
+        </figure>
+        <figure aria-label="Physical health and sports">
+          <a href="assets/about/baseball.webp" data-photo aria-label="Open my baseball photo">
+            <img loading="lazy" decoding="async" src="assets/about/baseball.webp" width="712" height="468" alt="Jackson leaving the batter’s box after a swing.">
+          </a>
+          <figcaption>I grew up playing just about every sport I could. These days I write my own lifting routines and cheer for the Angels.</figcaption>
+        </figure>
+        <figure aria-label="Graphic design">
+          <a href="assets/about/porsche-at-sunset.webp" data-photo aria-label="Open my Porsche illustration">
+            <img loading="lazy" decoding="async" src="assets/about/porsche-at-sunset.webp" width="714" height="498" alt="My illustration of a charcoal Porsche with red wheels on a mountain road at sunset.">
+          </a>
+          <figcaption>I figured if I was going to draw a Porsche, I might as well give it a winding road all to itself.</figcaption>
+        </figure>
+        <figure aria-label="Wildlife photography">
+          <a href="assets/about/wide-awake.webp" data-photo aria-label="Open Wide Awake, my owl portrait">
+            <img loading="lazy" decoding="async" src="assets/about/wide-awake.webp" width="1600" height="1067" alt="A speckled brown owl looking straight into my lens, with bright yellow eyes.">
+          </a>
+          <figcaption>I’m pretty sure this owl spotted me long before I spotted it.</figcaption>
+        </figure>
+        <a class="photography-link" id="photography" href="https://incandescent-valkyrie-5f6126.netlify.app/#overview" target="_blank" rel="noopener noreferrer" aria-label="Explore my photography portfolio, AJAX (opens in a new tab)">
+          <span class="photography-image">
+            <img loading="lazy" decoding="async" src="assets/about/ajax-sideline.webp" width="960" height="640" alt="Jackson photographing a Purdue football game from the sideline.">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" aria-hidden="true" focusable="false">
+              <path d="M18 82L54 18h20l36 64H87l-7-14H48l-7 14H18Zm39-31h15L64 35l-7 16Z" fill="currentColor"/>
+              <path d="M126 18h24v42c0 17-10 24-27 24-8 0-15-2-21-6l8-18c4 3 7 4 11 4 4 0 5-2 5-7V18Z" fill="currentColor"/>
+              <path d="M160 82l36-64h20l36 64h-23l-7-14h-32l-7 14h-23Zm39-31h15l-8-16-7 16Z" fill="currentColor"/>
+              <path d="M259 18h27l17 21 17-21h27l-30 31 32 33h-28l-18-22-18 22h-28l32-33-30-31Z" fill="currentColor"/>
+              <path d="M371 18h31v64h-31z" fill="#19d3c5"/><circle cx="386.5" cy="50" r="9" fill="#ff6b35"/>
+            </svg>
+          </span>
+          <span class="photography-label">Explore my photography portfolio <span aria-hidden="true">↗</span></span>
+        </a>
       </div>
       <a href="assets/about/bass-clarinet.webp" data-photo hidden data-alt="Jackson and Kendyll with their bass clarinets." data-caption="Kendyll, my bass clarinet buddy, and me after an alumni concert at the Youth Performing Arts School."></a>
       <a href="assets/about/matterhorn.webp" data-photo hidden data-alt="A group of friends in front of the Matterhorn." data-caption="With friends in Switzerland. In 2018 I toured six countries with the Kentucky Ambassadors of Music."></a>
-      <a href="assets/about/residence-hall.webp" data-photo hidden data-alt="Purdue resident assistants posing together." data-caption="Our 2022–23 resident assistant staff, my third year on the job at Purdue."></a>
-      <a href="assets/about/baseball.webp" data-photo hidden data-alt="A baseball player leaving the batter’s box." data-caption="I grew up playing any sport I could. Baseball was one of them."></a>
       <a href="assets/about/camera.webp" data-photo hidden data-alt="A camera lens framed by a purple reflection." data-caption="The view from the other side of the lens."></a>
       <a href="assets/about/softball.webp" data-photo hidden data-alt="Three Purdue softball players, one down on a knee, smiling." data-caption="One of my favorite things to photograph is what happens between plays."></a>
       <a href="assets/about/leopard.webp" data-photo hidden data-alt="Close-up of a spotted big cat at the water’s edge." data-caption="I liked this photograph enough to make a mock magazine cover with it."></a>
-      <a href="assets/about/flowers.webp" data-photo hidden data-alt="A stand of yellow flowers with dark centers." data-caption="A little color from my nature photography."></a>
-      <div class="album-footer">
-        <p>I also lift, paint with watercolors and make graphics for fun. If I’m cooking dinner, there’s probably jazz playing. I’m a big believer in a good power nap.</p>
-        <a class="text-link" id="photography" href="https://incandescent-valkyrie-5f6126.netlify.app" target="_blank" rel="noopener noreferrer">See my photography ↗</a>
-      </div>
+      <a href="assets/about/bird.webp" data-photo hidden data-alt="A bird in flight, silhouetted against a white sky." data-caption="I’ve never been very good at sitting still. Give me a camera and a bird to watch and I can make an exception."></a>
     </section>
   </main>
   <script src="gallery.js?v=9"></script>

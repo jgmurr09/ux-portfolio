@@ -132,13 +132,7 @@ a, button, summary { touch-action: manipulation; }
 .project-conversation h2 { font-size: 25px; margin: 0; }
 .project-conversation p { color: #c7d3dc; font-size: 14px; line-height: 1.9; }
 .project-conversation .action-link { margin-top: 10px; }
-.sprint-overview { display: grid; grid-template-columns: .7fr 1.3fr; gap: 50px; margin-top: 45px; }
-.sprint-artifact { margin: 0; display: grid; place-items: center; background: #15232e; padding: 24px; border: 1px solid var(--line); }
-.sprint-artifact img { width: 100%; max-height: 420px; object-fit: contain; }
-.sprint-artifact figcaption { color: #8ba7b9; font: 400 8px/1.6 var(--mono); margin-top: 20px; }
-.sprint-notes h2 { font-size: 27px; margin-top: 0; }
-.sprint-notes p { font-size: 14px; line-height: 1.9; color: #b7cbd9; }
-.sprint-notes .action-link { margin: 16px 0 30px; }
+
 @media (min-width: 821px) { .editorial-page .topbar { grid-template-columns: minmax(310px, 1fr) auto minmax(110px, 1fr); } }
 @media (max-width: 1100px) {
   .resume-intro { gap: 55px; }
@@ -172,7 +166,7 @@ a, button, summary { touch-action: manipulation; }
   .resume-columns { gap: 30px; }
   .resume-columns h2 { font-size: 23px; }
   .education-grid { grid-template-columns: 1fr; }
-  .sprint-overview { gap: 25px; }
+
   .lab-page #indexView:not(.is-active), .lab-page .rail-view:not(.is-active) { display: none; }
 }
 @media (max-width: 560px) {
@@ -237,8 +231,6 @@ a, button, summary { touch-action: manipulation; }
   .project-fact-strip { gap: 15px; }
   .project-conversation { padding: 22px; }
   .project-conversation h2 { font-size: 23px; }
-  .sprint-overview { grid-template-columns: 1fr; }
-  .sprint-artifact img { max-height: 240px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -433,4 +425,5 @@ a, button, summary { touch-action: manipulation; }
 .lab-page .experience-item__badge img[src$="/conga.svg"] { width: 56px; }
 .lab-page img[src$="/zebra.svg"] { filter: brightness(0) invert(1); }
 .lab-page img[src$="/dental-websmart.png"] { filter: brightness(1.8); }
-.lab-page .story-preview--nasa { padding: 0; background: transparent; }
+.lab-page .inspector__live { margin-top: 6px; min-height: 44px; font-size: 12px; }
+.lab-page .story-preview--2048, .lab-page .story-preview--nasa { padding: 0; background: transparent; }

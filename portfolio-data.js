@@ -57,12 +57,14 @@ const experiences = [
     artifactIds: ["P08"], preview: "P08_AI_Process_Optimization.png"
   },
   {
-    id: "E03", number: "03", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.svg", kicker: "Design Strategist · Futures", year: "2026",
-    title: "Future World Sprint: Welcome to 2048",
-    challenge: "Using futures methods to make distant changes in mobility, culture, sports, and entertainment concrete enough to shape decisions today.",
-    role: "Sprint Lead", domain: "Futures", collaboration: "Design + technical teams", timeframe: "Project overview",
-    methods: ["Futures", "Scenario Design", "Facilitation", "Artifact Prototyping"],
-    artifactIds: ["P07"], preview: "P07_Welcome_to_2048.png"
+    id: "E03", number: "03", organization: "TANG · U.S. Navy", orgLogo: "assets/orgs/tang.png", kicker: "Team Lead · Futures", year: "2026",
+    title: "Everyday Futures: Welcome to 2048",
+    challenge: "I led Team Drift during the sprint and am turning our story into a graphic novel. I also led graphic development and built the interactive app for Team Surge.",
+    role: "Team Drift lead", domain: "Futures", collaboration: "TANG", timeframe: "August 2026 onward",
+    methods: ["Futures", "Scenario Design", "Facilitation", "Graphic Development", "UX/UI Design", "Web Development"],
+    artifactIds: ["P07"], preview: "P07_Welcome_to_2048.png", story: "2048", ctaLabel: "VIEW THE CASE STUDY",
+    projectUrl: "https://jhuapl-tang.github.io/welcome-to-2048/",
+    cover: [{ file: "profile.webp", alt: "Veronica’s illustrated profile in the Welcome to 2048 app." }]
   },
   {
     id: "E04", number: "04", organization: "U.S. Navy", orgLogo: "assets/orgs/navy.svg", kicker: "Design Strategist · Current Practice", year: "2025–2026",
@@ -146,7 +148,6 @@ experiences.forEach(experience => {
   experience.access = ["E03", "E07", "E08", "E09", "E10", "E11", "E12"].includes(experience.id) ? "public" :
     experience.organization === "U.S. Navy" ? "controlled" : "pending";
 });
-experiences.find(experience => experience.id === "E03").projectUrl = "https://jgmurr09.github.io/welcome-to-2048/";
 Object.assign(experiences.find(experience => experience.id === "E07"), {
   publicSummary: "Our team interviewed 23 experts and collected 45+ hours of data. My work spanned interviews, coding, and Mars habitat interface concepts.",
   ctaLabel: "EXPLORE NASA RESEARCH"

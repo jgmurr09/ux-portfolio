@@ -294,57 +294,6 @@ a, button, summary { touch-action: manipulation; }
   .student-outcome { font-size: 16px; }
   .student-sponsor { font-size: 15px; }
 }
-/* NASA research: team study scale, personal contribution, and the workshop paper. */
-.nasa-research-overview { display: grid; grid-template-columns: 1.05fr .95fr; gap: 38px; margin-top: 35px; align-items: start; }
-.nasa-study-column { min-width: 0; }
-.nasa-team-study { padding: 27px 30px 28px; border: 1px solid #6084a56b; background: #132c43; }
-.nasa-study-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.nasa-study-heading .section-label { text-transform: uppercase; font-size: 11px; }
-.nasa-study-heading img { width: 52px; height: 52px; object-fit: contain; }
-.nasa-study-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0; }
-.nasa-study-metrics > div { display: flex; flex-direction: column; gap: 9px; }
-.nasa-study-metrics > div + div { border-left: 1px solid #6f94af73; padding-left: 25px; }
-.nasa-study-metrics dt { color: #bbd1e0; font-size: 12px; line-height: 1.6; }
-.nasa-study-metrics dd { order: -1; margin: 0; color: #edf5fb; font-size: clamp(44px, 5vw, 64px); line-height: 1; letter-spacing: -.05em; font-weight: 500; }
-.nasa-team-study > p { margin: 0; max-width: 470px; font-size: 15px; line-height: 1.8; color: #c8d9e6; }
-.nasa-contribution { padding: 30px 2px 0; }
-.nasa-contribution h2 { margin: 0 0 15px; font-size: 27px; }
-.nasa-contribution > p { font-size: 16px; line-height: 1.8; color: #b8cdda; margin: 13px 0; }
-.nasa-themes { margin-top: 24px; border-top: 1px solid #6882964d; padding-top: 21px; }
-.nasa-themes .section-label { color: #97afbf; font-size: 10px; }
-.nasa-themes ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 13px 0 0; padding: 0; }
-.nasa-themes li { padding: 9px 12px; border: 1px solid #68829666; color: #c8dbe8; font: 400 11px/1.4 var(--mono); }
-.nasa-publication { min-width: 0; border: 1px solid #6882964d; background: #162733; }
-.nasa-paper-preview { display: flex; align-items: start; justify-content: center; height: 215px; overflow: hidden; padding: 22px 30px 0; background: #e9e5dc; }
-.nasa-paper-preview img { display: block; width: min(250px, 100%); height: auto; box-shadow: 0 6px 22px #10263a29; transition: transform 160ms ease; }
-.nasa-paper-preview:hover img { transform: translateY(-5px); }
-.nasa-paper-copy { padding: 28px; }
-.nasa-paper-copy .section-label { font-size: 10px; }
-.nasa-paper-copy h2 { margin: 12px 0 16px; font-size: 28px; line-height: 1.2; }
-.nasa-paper-copy > p:not(.section-label) { color: #bed0dc; font-size: 15px; line-height: 1.8; }
-.nasa-paper-copy > .text-link { margin: 5px 0 16px; font-size: 12px; }
-.nasa-paper-details { border-top: 1px solid #6882964d; margin-top: 10px; }
-.nasa-paper-details summary { cursor: pointer; padding: 17px 0 4px; min-height: 44px; color: #adc8dc; font: 500 11px/1.7 var(--mono); }
-.nasa-paper-details p { font-size: 12px; line-height: 1.8; color: #a9c0cf; }
-.nasa-paper-details .nasa-paper-title { font-size: 14px; color: #dbe6ee; }
-@media (max-width: 900px) {
-  .nasa-research-overview { gap: 25px; }
-  .nasa-team-study { padding: 23px; }
-  .nasa-paper-copy { padding: 23px; }
-  .nasa-study-metrics { gap: 15px; }
-  .nasa-study-metrics > div + div { padding-left: 19px; }
-}
-@media (max-width: 650px) {
-  .nasa-research-overview { grid-template-columns: minmax(0, 1fr); gap: 30px; }
-  .nasa-team-study { padding: 24px; }
-  .nasa-study-metrics dd { font-size: 57px; }
-  .nasa-study-metrics dt { font-size: 12px; }
-  .nasa-team-study > p { font-size: 15px; }
-  .nasa-contribution h2 { font-size: 25px; }
-  .nasa-contribution > p { font-size: 15px; }
-  .nasa-paper-copy h2 { font-size: 26px; }
-  .nasa-paper-preview { height: 200px; }
-}
 /* Resume source update and a brief, persistent introduction in the experience rail. */
 #indexView { display: flex; flex-direction: column; }
 #indexView .rail-heading { flex: 0 0 88px; }
@@ -469,3 +418,19 @@ a, button, summary { touch-action: manipulation; }
   .lab-page .inspector__challenge { font-size: 16px; }
 }
 .inspector__title, .experience-item__title { text-wrap: balance; }
+
+/* Natural proportions, no logo frames. Zebra uses its monochrome reverse
+   treatment on dark backgrounds. Keep the Dental WebSmart blue legible. */
+.lab-page :is(.experience-item__badge, .inspector__org) img {
+  display: block;
+  width: 62px;
+  height: 43px;
+  object-fit: contain;
+}
+.lab-page .inspector__org img { width: 49px; height: 31px; }
+.lab-page .experience-item__badge img[src$="/navy.svg"] { width: 66px; max-width: none; }
+.lab-page .experience-item__badge img[src$="/tesla.svg"] { height: 40px; }
+.lab-page .experience-item__badge img[src$="/conga.svg"] { width: 56px; }
+.lab-page img[src$="/zebra.svg"] { filter: brightness(0) invert(1); }
+.lab-page img[src$="/dental-websmart.png"] { filter: brightness(1.8); }
+.lab-page .story-preview--nasa { padding: 0; background: transparent; }

@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="assets/favicon-eureka-v7.png?v=7" />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-lab.woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css?v=11">
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=14" />
   <link rel="stylesheet" href="portfolio.css?v=11" />
 </head>
 <body class="lab-page">
@@ -20,10 +20,15 @@
     <div class="welcome-gate__content">
       <span class="welcome-gate__status"><i aria-hidden="true"></i> JACKSON'S LAB / READY</span>
       <h1 id="welcomeTitle">Welcome In</h1>
-      <button class="welcome-gate__enter" id="enterLab" type="button">
+      <button class="welcome-gate__enter" id="enterLab" type="button" aria-describedby="introSoundHint">
         <span>ENTER THE LAB</span><span aria-hidden="true">→</span>
       </button>
-      <small>SOUND-ENABLED INTRO · ~30 SEC</small>
+      <small id="introSoundHint">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>
+        </svg>
+        TURN ON YOUR SOUND <span>· ~30 SEC INTRO</span>
+      </small>
     </div>
   </section>
 
@@ -124,6 +129,6 @@
   </section>
 
   <script src="portfolio-data.js?v=11"></script>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

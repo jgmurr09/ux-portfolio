@@ -1,6 +1,8 @@
 const stackedLayout = window.matchMedia("(max-width: 820px), (orientation: portrait)");
 const quietStart = stackedLayout.matches || window.matchMedia("(pointer: coarse)").matches;
 const BASE_SCENE = { width: 1536, height: 1024 };
+const WELCOME_MS = 5000;
+const MUSIC_VOLUME = 0.18;
 
 const { config: SITE_CONFIG, artifacts, experiences, studentProjects } = window.PORTFOLIO;
 
@@ -59,6 +61,7 @@ let tourIndex = 0;
 let activeTourTarget = null;
 const audioState = {
   musicStarted: false,
+  welcomeEndsAt: 0,
   allowMusicAfterCall: false,
   ringtoneAudio: null,
   musicAudio: null,
@@ -117,8 +120,7 @@ function rampVolume(audio, target, duration = 700, pauseWhenDone = false) {
   });
 }
 
-// Create each track only when its part of the experience starts. In particular,
-// entering the lab shouldn't compete with an 8.9 MB music download.
+// The lab loads without requesting any audio. Enter starts the music stream.
 function createTrack(src, volume, loop = false) {
   const audio = new Audio();
   audio.preload = "none";
@@ -246,7 +248,7 @@ function stopBackgroundMusic() {
 
 function startBackgroundMusic({ fadeMs = 6500 } = {}) {
   if (!audioState.soundEnabled || audioState.musicStarted || !dom.incomingCall.hidden ||
-      !dom.callPanel.hidden || !dom.welcomeGate.hidden || document.hidden) return;
+      !dom.callPanel.hidden || (!dom.welcomeGate.hidden && !audioState.welcomeEndsAt) || document.hidden) return;
   prepareMusic();
   const music = audioState.musicAudio;
   if (!music.paused) return;
@@ -254,7 +256,19 @@ function startBackgroundMusic({ fadeMs = 6500 } = {}) {
   music.play().then(() => {
     if (!audioState.soundEnabled || music.paused) return;
     audioState.musicStarted = true;
-    rampVolume(music, 0.18, fadeMs);
+    if (audioState.welcomeEndsAt) {
+      // Keep the fade tied to the call even if the track took a moment to buffer.
+      const started = performance.now();
+      const mixIntro = now => {
+        if (!audioState.welcomeEndsAt || music.paused) return;
+        const level = Math.min(1, (now - started) / 650, (audioState.welcomeEndsAt - now) / 750);
+        music.volume = MUSIC_VOLUME * Math.max(0, level);
+        if (now < audioState.welcomeEndsAt) requestAnimationFrame(mixIntro);
+      };
+      requestAnimationFrame(mixIntro);
+    } else {
+      rampVolume(music, MUSIC_VOLUME, fadeMs);
+    }
   }).catch(() => {
     // A browser that blocks playback can retry on the next direct interaction.
     audioState.musicStarted = false;
@@ -489,6 +503,7 @@ function bootSequence() {
 }
 
 function showIncomingCall(force = false) {
+  if (audioState.welcomeEndsAt) return;
   if (!force && localStorage.getItem(SITE_CONFIG.introStorageKey)) return;
   clearTourTarget();
   setTouringState(false);
@@ -506,10 +521,11 @@ function beginWelcomeSequence() {
   dom.enterLab.disabled = true;
   prepareProfessionalHeadshot();
   dom.welcomeGate.classList.add("is-entering");
+  audioState.welcomeEndsAt = performance.now() + WELCOME_MS;
 
-  // Start the media inside the user's click gesture, but keep it silent while
-  // the welcome animation completes. This preserves the audio grant in Safari.
+  // Play jazz on the click. Prime the ringtone silently for Safari.
   if (audioState.soundEnabled) {
+    startBackgroundMusic();
     audioState.ringtoneAudio ??= createTrack(SITE_CONFIG.callSoundFile, 0.34, true);
     audioState.ringtoneAudio.currentTime = 0;
     audioState.ringtoneAudio.volume = 0;
@@ -520,13 +536,14 @@ function beginWelcomeSequence() {
   }
 
   window.setTimeout(() => {
+    audioState.welcomeEndsAt = 0;
     dom.welcomeGate.hidden = true;
     showIncomingCall(false);
     if (document.activeElement === dom.enterLab || document.activeElement === document.body) dom.answerCall.focus({ preventScroll: true });
     if (audioState.soundEnabled && audioState.ringtoneAudio && !audioState.ringtoneAudio.paused) {
       rampVolume(audioState.ringtoneAudio, 0.34, 700);
     }
-  }, 5000);
+  }, WELCOME_MS);
 }
 
 function answerCall() {
